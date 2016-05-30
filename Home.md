@@ -7,9 +7,9 @@
 
 ## Day 3 - Thursday, 09 June 2016
 
-Expression analysis and functional annotation.
+[Expression analysis and functional annotation](Day_3).
 
 
 ## Day 4 - Friday, 10 June 2016
 
-Transcript clustering and functional enrichment.
+[Transcript clustering and functional enrichment](Day_4).
