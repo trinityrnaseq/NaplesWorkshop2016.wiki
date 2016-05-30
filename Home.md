@@ -1,0 +1,15 @@
+# Welcome to the NaplesWorkshop2016 wiki!
+
+## Day 2 - Wednesday, 08 June 2016
+
+[NGS read quality assessment, Transcriptome assembly, and reads mapping](Day_2).
+
+
+## Day 3 - Thursday, 09 June 2016
+
+Expression analysis and functional annotation.
+
+
+## Day 4 - Friday, 10 June 2016
+
+Transcript clustering and functional enrichment.
