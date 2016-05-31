@@ -15,34 +15,69 @@ For this course we will be using the data from this paper : [“Defining the tra
 
 The data exist on this directory:
 
-    $ ls /projects/gf9/SAMPLE_DATA/CandidaRNASEQ/
+    $ ls /usr/local/data/rnaseq_data/
 
-    100k.wt_37_1-SRX707647-SRR1582649_1.fastq
-    100k.wt_37_1-SRX707647-SRR1582649_2.fastq
-    100k.wt_37_2-SRX707648-SRR1582650_1.fastq
-    100k.wt_37_2-SRX707648-SRR1582650_2.fastq
-    100k.wt_37_3-SRX707649-SRR1582651_1.fastq
-    100k.wt_37_3-SRX707649-SRR1582651_2.fastq
-    100k.wt_GSNO_1-SRX707644-SRR1582646_1.fastq
-    100k.wt_GSNO_1-SRX707644-SRR1582646_2.fastq
-    100k.wt_GSNO_2-SRX707645-SRR1582647_1.fastq
-    100k.wt_GSNO_2-SRX707645-SRR1582647_2.fastq
-    100k.wt_GSNO_3-SRX707646-SRR1582648_1.fastq
-    100k.wt_GSNO_3-SRX707646-SRR1582648_2.fastq
-    100k.wt_ph8_1-SRX707641-SRR1582643_1.fastq
-    100k.wt_ph8_1-SRX707641-SRR1582643_2.fastq
-    100k.wt_ph8_2-SRX707642-SRR1582644_1.fastq
-    100k.wt_ph8_2-SRX707642-SRR1582644_2.fastq
-    100k.wt_ph8_3-SRX707643-SRR1582645_1.fastq
-    100k.wt_ph8_3-SRX707643-SRR1582645_2.fastq
+    wt37_rep1_1.fastq
+    wt37_rep1_2.fastq
+    wt37_rep2_1.fastq
+    wt37_rep2_2.fastq
+    wt37_rep3_1.fastq
+    wt37_rep3_2.fastq
 
-These are paired-end rna-seq data corresponding to 3 conditions for growing Candida glabrata:  Wildtype (wt), alkaline conditions (ph8) and nitrosative challenge (GSNO).  100k reads were sampled from the original data sets (containing >20M PE reads each).  Each of the three samples has three biological replicates. 
+    GSNO_rep1_1.fastq
+    GSNO_rep1_2.fastq
+    GSNO_rep2_1.fastq
+    GSNO_rep2_2.fastq
+    GSNO_rep3_1.fastq
+    GSNO_rep3_2.fastq
 
-    # copy these fastq files over to your work area.
-    $ cd /projects/gf9/${username}
-    $ mkdir workspace
-    $ cd workspace
-    $ cp /projects/gf9/SAMPLE_DATA/CandidaRNASEQ/*fastq .
+    ph8_rep1_1.fastq
+    ph8_rep1_2.fastq
+    ph8_rep2_1.fastq
+    ph8_rep2_2.fastq
+    ph8_rep3_1.fastq
+    ph8_rep3_2.fastq
+
+
+These are paired-end rna-seq data corresponding to 3 conditions for growing Candida glabrata:  Wildtype (wt), alkaline conditions (ph8) and nitrosative challenge (GSNO).  2M reads were sampled from the original data sets (containing >20M PE reads each).  Each of the three samples has three biological replicates. 
+
+## Setting up your workspace
+
+Before we begin any data processing, create a 'workspace' directory in your home area, and change to that directory like so:
+
+    % mkdir workspace
+    % cd workspace
+
+Next, create shortcuts (symbolic links) to these fastq files for the sake of convenience:
+
+    % ln -s /usr/local/data/rnaseq_data/*fastq .
+
+You can verify that the shortcuts were made by listing the files in long-mode:
+
+    % ls -l 
+
+.
+
+    lrwxrwxrwx 1 brian brian 45 May 31 19:54 GSNO_rep1_1.fastq -> /usr/local/data/rnaseq_data/GSNO_rep1_1.fastq
+    lrwxrwxrwx 1 brian brian 45 May 31 19:54 GSNO_rep1_2.fastq -> /usr/local/data/rnaseq_data/GSNO_rep1_2.fastq
+    lrwxrwxrwx 1 brian brian 45 May 31 19:54 GSNO_rep2_1.fastq -> /usr/local/data/rnaseq_data/GSNO_rep2_1.fastq
+    lrwxrwxrwx 1 brian brian 45 May 31 19:54 GSNO_rep2_2.fastq -> /usr/local/data/rnaseq_data/GSNO_rep2_2.fastq
+    lrwxrwxrwx 1 brian brian 45 May 31 19:54 GSNO_rep3_1.fastq -> /usr/local/data/rnaseq_data/GSNO_rep3_1.fastq
+    lrwxrwxrwx 1 brian brian 45 May 31 19:54 GSNO_rep3_2.fastq -> /usr/local/data/rnaseq_data/GSNO_rep3_2.fastq
+    lrwxrwxrwx 1 brian brian 44 May 31 19:54 ph8_rep1_1.fastq -> /usr/local/data/rnaseq_data/ph8_rep1_1.fastq
+    lrwxrwxrwx 1 brian brian 44 May 31 19:54 ph8_rep1_2.fastq -> /usr/local/data/rnaseq_data/ph8_rep1_2.fastq
+    lrwxrwxrwx 1 brian brian 44 May 31 19:54 ph8_rep2_1.fastq -> /usr/local/data/rnaseq_data/ph8_rep2_1.fastq
+    lrwxrwxrwx 1 brian brian 44 May 31 19:54 ph8_rep2_2.fastq -> /usr/local/data/rnaseq_data/ph8_rep2_2.fastq
+    lrwxrwxrwx 1 brian brian 44 May 31 19:54 ph8_rep3_1.fastq -> /usr/local/data/rnaseq_data/ph8_rep3_1.fastq
+    lrwxrwxrwx 1 brian brian 44 May 31 19:54 ph8_rep3_2.fastq -> /usr/local/data/rnaseq_data/ph8_rep3_2.fastq
+    lrwxrwxrwx 1 brian brian 45 May 31 19:54 wt37_rep1_1.fastq -> /usr/local/data/rnaseq_data/wt37_rep1_1.fastq
+    lrwxrwxrwx 1 brian brian 45 May 31 19:54 wt37_rep1_2.fastq -> /usr/local/data/rnaseq_data/wt37_rep1_2.fastq 
+    lrwxrwxrwx 1 brian brian 45 May 31 19:54 wt37_rep2_1.fastq -> /usr/local/data/rnaseq_data/wt37_rep2_1.fastq
+    lrwxrwxrwx 1 brian brian 45 May 31 19:54 wt37_rep2_2.fastq -> /usr/local/data/rnaseq_data/wt37_rep2_2.fastq
+    lrwxrwxrwx 1 brian brian 45 May 31 19:54 wt37_rep3_1.fastq -> /usr/local/data/rnaseq_data/wt37_rep3_1.fastq
+    lrwxrwxrwx 1 brian brian 45 May 31 19:54 wt37_rep3_2.fastq -> /usr/local/data/rnaseq_data/wt37_rep3_2.fastq
+
+For most of the workshop, we will be using these fastq files.
 
 
 
