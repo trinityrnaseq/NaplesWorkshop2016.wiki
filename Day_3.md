@@ -92,3 +92,55 @@ The EdgeR analysis above generated both MA and Volcano plots based on these data
 
 The red data points correspond to all those features that were identified as being significant with an FDR <= 0.05.
 
+>Exit the chart viewer to continue.
+
+
+Trinity facilitates analysis of these data, including scripts for extracting transcripts that are above some statistical significance (FDR thre
+shold) and fold-change in expression, and generating figures such as heatmaps and other useful plots, as described below.
+
+
+## Extracting differentially expressed transcripts and generating heatmaps
+
+Now let's perform the following operations from within the edgeR_trans/ directory.  Enter the edgeR_trans/ dir like so:
+
+     % cd edgeR_trans/
+
+
+Extract those differentially expressed (DE) transcripts that are at least 4-fold differentially expressed at a significance of <= 0.001 in any 
+of the pairwise sample comparisons:
+
+    % $TRINITY_HOME/Analysis/DifferentialExpression/analyze_diff_expr.pl \
+          --matrix ../Trinity_trans.TMM.EXPR.matrix \
+          --samples ../samples.txt \
+          -P 1e-3 -C 2 
+
+The above generates several output files with a prefix diffExpr.P1e-3_C2', indicating the parameters chosen for filtering, where P (FDR actuall
+y) is set to 0.001, and fold change (C) is set to 2^(2)  or 4-fold. (These are default parameters for the above script. See script usage before
+ applying to your data).
+
+Included among these files are:
+‘diffExpr.P1e-3_C2.matrix’ : the subset  of the FPKM matrix corresponding to the DE transcripts identified at this threshold. The number of DE 
+transcripts identified at the specified thresholds can be obtained by examining the number of lines in this file.
+
+    % wc -l diffExpr.P1e-3_C2.matrix
+
+.
+
+    116 diffExpr.P1e-3_C2.matrix
+
+Note, the number of lines in this file includes the top line with column names, so there are actually 115 DE transcripts at this 4-fold and 1e-
+3 FDR threshold cutoff.
+
+Also included among these files is a heatmap 'diffExpr.P1e-3_C2.matrix.log2.centered.genes_vs_samples_heatmap.pdf' as shown below, with transcr
+ipts clustered along the vertical axis and samples clustered along the horizontal axis.
+
+     % xpdf diffExpr.P1e-3_C2.matrix.log2.centered.genes_vs_samples_heatmap.pdf
+
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/KrumlovTrinityWorkshopJan2016/images/DE_genes_heatmap.png" width=450 />
+
+The expression values are plotted in log2 space and mean-centered (mean expression value for each feature is subtracted from each of its expression values in that row), and shows upregulated expression as yellow and downregulated expression as purple. 
+
+
+>Exit the PDF viewer to continue.
+
+
