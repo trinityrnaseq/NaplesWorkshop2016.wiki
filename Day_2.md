@@ -106,10 +106,7 @@ You should see a report like so:  <fastqc_report.png>
 
 ## Quality trimming
 
-
-
-
-In the event that quality trimming is required, we recommend using the Trimmomatic software. According to MacManes (2014), light trimming of reads at or below Phred=5 scores can improve upon the final transcriptome assembly.
+In the event that quality trimming is required, we recommend using the Trimmomatic software. According to MacManes (2014), light trimming of reads at or below Phred=5 scores can improve upon the final transcriptome assembly.  For example purposes, simply to demonstrate the effects of trimming on this high quality data set, we'll restrict it to the high value of 36, which should remove those initial bases with quality values < 36 and we should see the results of this in a subsequent run of fastqc on the trimmed reads.
 
 Just to get some experience in running Trimmomatic, try executing it on our sample data as follows:
 
@@ -132,9 +129,13 @@ Just to get some experience in running Trimmomatic, try executing it on our samp
 Running FASTQC on the quality-trimmed reads
 Normally, after quality trimming, you would confirm the improved read quality statistics by running FASTQC on the quality-trimmed reads.  For example:
 
-$ /projects/gf9/SOFTWARE/FastQC/fastqc trimmed.left.P.qtrim trimmed.right.P.qtrim
+    % /usr/local/bin/fastqc wt37_1.P.qtrim
+
+
+(view image)
 
 Note, in the context of running Trinity, it is not necessary that you manually run quality trimming on all of your reads.  Instead, there are options available in Trinity to include automated trimmomatic trimming as shown above (Trinity parameter --trimmomatic).
+
 
 
 Resources to examine: 
@@ -147,6 +148,20 @@ Resources to examine:
 
 ##  In silico read normalization
 
+Large rna-seq data sets will have a large excess of reads corresponding to moderately and highly expressed transcripts, and these are far more than what are needed for their assembly.  By removing the excess reads, we can lower memory consumption and speed up the assembly process. In silico normalization is an effective way of identifying and removing those excess reads. (link to diginorm).  We have a process integrated into Trinity to perform in silico normalization.  Try running it like so, just for example purposes.  
+
+    % /usr/local/src/trinityrnaseq-2.2.0/util/insilico_read_normalization.pl \
+       --seqType fq --JM 5G --max_cov 50 --left wt37_1.P.qtrim --right wt37_2.P.qtrim \
+       --pairs_together --output insil_norm_ex
+
+.
+
+    1189570 / 1879312 = 63.30% reads selected during normalization.
+    1094 / 1879312 = 0.06% reads discarded as likely aberrant based on coverage profiles.
+    
+    Normalization complete. See outputs: 
+	/home/brian/workspace/insil_norm_ex/wt37_1.P.qtrim.normalized_K25_C50_pctSD200.fq
+	/home/brian/workspace/insil_norm_ex/wt37_2.P.qtrim.normalized_K25_C50_pctSD200.fq
 
 
 ## Running Trinity
