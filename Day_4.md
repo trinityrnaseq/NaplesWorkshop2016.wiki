@@ -92,3 +92,9 @@ See which files were just generated as a result:
 and view each to see if there's anything interesting.  Remember the caveat mentioned above about not being well powered in having used our small example set of reads.
 
 
+
+## Epilogue
+
+If you've gotten this far, hurray!!! Congratulations!!!  You've now experienced the full tour of Trinity and TrinotateWeb.  Visit our web documentation at <http://trinityrnaseq.github.io>, and join our Google group to become part of the ever-growing Trinity user community.
+
+
