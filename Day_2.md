@@ -170,21 +170,26 @@ Also note that normalization, like quality trimming, is - for the sake of conven
 
 ## Running Trinity
 
-Run Trinity to assemble a transcriptome.  You’ll want a single transcriptome assembly based on all the reads, so combine all of your reads (combine the left fragments into a single fastq file, and combine all the right fragments into another fastq file).  
+When running Trinity on a set of RNA-Seq data involving multiple samples and replicates per sample, we aim to build a single assembly containing all reads.  Because Trinity requires a lot of RAM and can take hours to days to run on large data sets, we're only going to run Trinity here on a small set of data as a way of getting the 'Trinity experience'.  For downstream analysis (further below), you'll use a Trinity assembly provided to you that is based on having assembled all the reads and took 2 hours to complete.  Your assembly will take ~10 minutes or so.
 
-To generate a reference assembly that we can later use for analyzing differential expression, we'll combine the read data sets for the different conditions together into a single target for Trinity assembly. We do this by providing Trinity with a list of all the left and right fastq files to the --left and --right parameters as comma-delimited like so:
 
-       %   ${TRINITY_HOME}/Trinity --seqType fq  \
-               --left data/wt_SRR1582649_1.fastq,data/wt_SRR1582651_1.fastq,data/wt_SRR1582650_1.fastq,data/GSNO_SRR1582648_1.fastq,data/GSNO_SRR1582646_1.fastq,data/GSNO_SRR1582647_1.fastq \
-              --right data/wt_SRR1582649_2.fastq,data/wt_SRR1582651_2.fastq,data/wt_SRR1582650_2.fastq,data/GSNO_SRR1582648_2.fastq,data/GSNO_SRR1582646_2.fastq,data/GSNO_SRR1582647_2.fastq \
-              --CPU 2 --max_memory 2G --min_contig_length 150
+Try assembling a small subset of 100k reads from the in silico normalized and quality-trimmed reads like so.
 
->Note, if you see a message about not being able to identify the version of Java, please just ignore it.
+First, take the top 100k reads from each of the paired-ends of one of the samples. Note, since in fastq file format there are 4 lines / sequence record, we'll want to take the top 400k lines of each file to obtain the top 100k reads.
 
+    % head -n400000 insil_norm_ex/wt37_1.P.qtrim.normalized_K25_C50_pctSD200.fq > left.100k.fastq
+    % head -n400000 insil_norm_ex/wt37_2.P.qtrim.normalized_K25_C50_pctSD200.fq > right.100k.fastq
+
+Now run Trinity to assemble those reads:
+
+    % /usr/local/src/trinityrnaseq-2.2.0/Trinity --left left.100k.fastq --right right.100k.fastq \
+       --CPU 2 --max_memory 2G --seqType fq --output test_trinity_outdir
 
 Running Trinity on this data set may take 10 to 15 minutes.  You'll see it progress through the various stages, starting with Jellyfish to generate the k-mer catalog, then followed by Inchworm to assemble 'draft' contigs, Chrysalis to cluster the contigs and build de Bruijn graphs, and finally Butterfly for tracing paths through the graphs and reconstructing the final isoform sequences. 
 
 Running a typical Trinity job requires ~1 hour and ~1G RAM per ~1 million PE reads. You'd normally run it on a high-memory machine and let it churn for hours or days.
+
+   ******   left off here ******
 
 The assembled transcripts will be found at 'trinity_out_dir/Trinity.fasta'.
 
