@@ -163,6 +163,10 @@ Large rna-seq data sets will have a large excess of reads corresponding to moder
 	/home/brian/workspace/insil_norm_ex/wt37_1.P.qtrim.normalized_K25_C50_pctSD200.fq
 	/home/brian/workspace/insil_norm_ex/wt37_2.P.qtrim.normalized_K25_C50_pctSD200.fq
 
+Even with this small 2M set of paired reads, ~40% of the reads were removed as 'excess'.  Note, this process only impacts the moderately and highly expressed transcripts. Any reads corresponding to lowly expressed transcripts should continue to exist in the normalized read sets.
+
+Also note that normalization, like quality trimming, is - for the sake of convenience - integrated into Trinity itself, so you can just use the '--normalize_reads' parameter to include read normalization as part of the Trinity assembly pipeline.
+
 
 ## Running Trinity
 
