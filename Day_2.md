@@ -15,7 +15,7 @@ For this course we will be using the data from this paper : [“Defining the tra
 
 The data exist on this directory:
 
-    $ ls /usr/local/data/rnaseq_data/
+    % ls /usr/local/data/rnaseq_data/
 
     wt37_rep1_1.fastq
     wt37_rep1_2.fastq
@@ -84,24 +84,50 @@ For most of the workshop, we will be using these fastq files.
 ## Read Quality Assessment
 
 Running FASTQC on the raw reads
-# make sure the next command is in one line
-$ /projects/gf9/SOFTWARE/FastQC/fastqc 100k.wt_37_1-SRX707647-SRR1582649_1.fastq 100k.wt_37_1-SRX707647-SRR1582649_2.fastq
 
-This generates *.html files containing views into the quality of the reads.  Copy the *.html files over to your computer and view them in a web browser.
+    %  /usr/local/bin/fastqc  wt37_rep1_1.fastq
 
-Now, try running FASTQC on your own data.  Are there any signs of problems in your own data set that might require attention?
+You can see the files generated as output like so, which lists the files according to their time stamps, and newest files will show up at the bottom of the list:
+
+    % ls -ltr
+
+.
+
+    ...
+    -rw-r--r-- 1 brian brian 405767 May 31 20:25 wt37_rep1_1_fastqc.zip
+    -rw-r--r-- 1 brian brian 343555 May 31 20:25 wt37_rep1_1_fastqc.html
+
+This generates an html file containing views into the quality of the reads.  You can run the 'firefox' web browser to view the resulting html file like so:
+
+    $ firefox wt37_rep1_1_fastqc.html
+
+You should see a report like so:  <fastqc_report.png>
+
 
 ## Quality trimming
+
+
+
+
 In the event that quality trimming is required, we recommend using the Trimmomatic software. According to MacManes (2014), light trimming of reads at or below Phred=5 scores can improve upon the final transcriptome assembly.
 
 Just to get some experience in running Trimmomatic, try executing it on our sample data as follows:
 
-$ java -jar /projects/gf9/SOFTWARE/trinityrnaseq-2.0.6/trinity-plugins/Trimmomatic/trimmomatic.jar PE -threads 4 -phred33 100k.wt_37_1-SRX707647-SRR1582649_1.fastq 100k.wt_37_1-SRX707647-SRR1582649_2.fastq trimmed.left.P.qtrim trimmed.left.U.qtrim trimmed.right.P.qtrim trimmed.right.U.qtrim ILLUMINACLIP:/projects/gf9/SOFTWARE/trinityrnaseq-2.0.6/trinity-plugins/Trimmomatic/adapters/TruSeq3-PE.fa:2:30:10 SLIDINGWINDOW:4:5 LEADING:5 TRAILING:5 MINLEN:25
+      % java -jar /usr/local/src/trinityrnaseq-2.2.0/trinity-plugins/Trimmomatic/trimmomatic.jar \
+          PE -phred33 wt37_rep1_1.fastq wt37_rep1_2.fastq  \
+          wt37_1.P.qtrim wt37_1.U.qtrim \
+          wt37_2.P.qtrim  wt37_2.U.qtrim \
+          SLIDINGWINDOW:4:5 LEADING:36 TRAILING:36 MINLEN:25
 
-Using PrefixPair: 'TACACTCTTTCCCTACACGACGCTCTTCCGATCT' and 'GTGACTGGAGTTCAGACGTGTGCTCTTCCGATCT'
-ILLUMINACLIP: Using 1 prefix pairs, 0 forward/reverse sequences, 0 forward only sequences, 0 reverse only sequences
-Input Read Pairs: 100000 Both Surviving: 95245 (95.24%) Forward Only Surviving: 4188 (4.19%) Reverse Only Surviving: 12 (0.01%) Dropped: 555 (0.56%)
-TrimmomaticPE: Completed successfully
+.
+
+    TrimmomaticPE: Started with arguments: -phred33 wt37_rep1_1.fastq wt37_rep1_2.fastq wt37_1.P.qtrim wt37_1.U.qtrim wt37_2.P.qtrim wt37_2.U.qtrim SLIDINGWINDOW:4:5 LEADING:36 TRAILING:36 MINLEN:25
+    Multiple cores found: Using 16 threads
+    Input Read Pairs: 2000000 Both Surviving: 1879345 (93.97%) Forward Only Surviving: 94153 (4.71%) Reverse Only Surviving:     18098 (0.90%) Dropped: 8404 (0.42%)
+    TrimmomaticPE: Completed successfully
+
+
+
 
 Running FASTQC on the quality-trimmed reads
 Normally, after quality trimming, you would confirm the improved read quality statistics by running FASTQC on the quality-trimmed reads.  For example:
