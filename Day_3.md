@@ -365,7 +365,89 @@ Let's use the annotation attributes for the transcripts here as 'names' for the 
 Nothing exciting to see in running the above command, but know that it's helpful for later on.
 
 
-## Data exploration using Trinotate
+## Interactively Explore Expression and Annotations in TrinotateWeb
+
+Earlier, we generated large sets of tab-delimited files containg lots of data - annotations for transcripts, matrices of expression values, lists of differentially expressed transcripts, etc.  We also generated a number of plots in PDF format.  These are all useful, but they're not interactive and it's often difficult and cumbersome to extract information of interest during a study.  We're developing TrinotateWeb as a web-based interactive system to solve some of these challenges.  TrinotateWeb provides heatmaps and various plots of expression data, and includes search functions to quickly access information of interest.  Below, we will populate some of the additional information that we need into our Trinotate database, and then run TrinotateWeb and start exploring our data in a web browser.
+
+### Populate the expression data into the Trinotate database
+
+Let's change our working directory back to the Trinotate/ workspace:
+
+    % cd ../Trinotate
+
+Now, load in the transcript expression data stored in the matrices we built earlier:
+
+    %  $TRINOTATE_HOME/util/transcript_expression/import_expression_and_DE_results.pl \
+            --sqlite ../Trinotate.sqlite \
+            --transcript_mode \
+            --samples_file ../samples.txt \
+            --count_matrix ../Trinity_trans.counts.matrix \
+            --fpkm_matrix ../Trinity_trans.TMM.EXPR.matrix
+
+Import the DE results from our edgeR_trans/ directory:
+
+    %  $TRINOTATE_HOME/util/transcript_expression/import_expression_and_DE_results.pl \
+           --sqlite ../Trinotate.sqlite \
+           --transcript_mode \
+           --samples_file ../samples.txt \
+           --DE_dir ../edgeR_trans
+
+and Import the clusters of transcripts we extracted earlier based on having similar expression profiles across samples:
+
+    %  $TRINOTATE_HOME/util/transcript_expression/import_transcript_clusters.pl \
+           --sqlite ../Trinotate.sqlite \
+           --group_name DE_all_vs_all \
+           --analysis_name diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60 \
+            ../edgeR/diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60/*matrix
+
+And now we'll do the same for our gene-level expression and DE results:
+
+    %  $TRINOTATE_HOME/util/transcript_expression/import_expression_and_DE_results.pl \
+            --sqlite ../Trinotate.sqlite \
+            --component_mode \
+            --samples_file ../samples.txt \
+            --count_matrix ../Trinity_genes.counts.matrix \
+            --fpkm_matrix ../Trinity_genes.TMM.EXPR.matrix
+
+
+    %  $TRINOTATE_HOME/util/transcript_expression/import_expression_and_DE_results.pl \
+           --sqlite ../Trinotate.sqlite \
+           --component_mode \
+           --samples_file ../samples.txt \
+           --DE_dir ../edgeR_gene
+
+>Note, in the above gene-loading commands, the term 'component' is used. 'Component' is just another word for 'gene' in the realm of Trinty.
+
+
+At this point, the Trinotate database should be fully populated and ready to be used by TrinotateWeb.
+
+### Launch and Surf TrinotateWeb
+
+TrinotateWeb is web-based software and runs locally on the same hardware we've been running all our computes (as opposed to your typical websites that you visit regularly, such as facebook).  Launch the mini webserver that drives the TrinotateWeb software like so:
+
+    % $TRINOTATE_HOME/run_TrinotateWebserver.pl 3000
+
+
+Now, visit the following URL in Google Chrome: <http://localhost:3000/cgi-bin/index.cgi>
+
+You should see a web form like so:
+
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/KrumlovTrinityWorkshopJan2016/images/TrinotateWeb_entrypoint.png" width=450 />
+
+In the text box, put the path to your Trinotate.sqlite database, as shown above ("/home/genomics/workshop_data/transcriptomics/KrumlovTrinityWorkshopJan2016/Trinotate.sqlite").  Click 'Submit'.
+
+You should now have TrinotateWeb running and serving the content in your Trinotate database:
+
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/KrumlovTrinityWorkshopJan2016/images/TrinotateWeb_homepage.png" width=450 />
+
+Take some time to click the various tabs and explore what's available.
+
+eg. Under 'Annotation Keyword Search', search for 'transporter'
+
+
+eg. Under 'Differential Expression', examine your earlier-defined transcript clusters.  Also, launch MA or Volcano plots to explore the DE data.
+
+We will explore TrinotateWeb functionality together as a group.
 
 
 
