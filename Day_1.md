@@ -13,7 +13,7 @@
 
 # environmental variables
 
-   export VARNAME=value
+    export VARNAME=value
 
-   env | grep VARNAME
+    env | grep VARNAME
 
