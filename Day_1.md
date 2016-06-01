@@ -17,3 +17,8 @@
 
     env | grep VARNAME
 
+# removing files and directories recursively
+
+    rm -rf  dirname
+
+> be **very careful** in doing this.  It's unforgiving.
