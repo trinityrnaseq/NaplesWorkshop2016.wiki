@@ -125,7 +125,10 @@ This generates a pdf file containing the PCA plots.  Find it by 'ls -ltr' and vi
 PCA is one of the best ways to identify potentially confounding effects in your data.  If your replicates do not cluster according to sample and instead cluster according to some other aspect such as by the person who processed the replicates, the machine the replicates were sequenced on, etc., then you have batch effects that will need to be accounted for.  It's best to avoid potential batch effects whenever and wherever possible.
 
 ## Differential expression analysis
-To detect differentially expressed transcripts, run the Bioconductor package edgeR using our counts matrix:
+
+To detect differentially expressed transcripts, we run sophisticated statistical analysis methods integrated into the R Bioconductor suite, such as edgeR or DESeq2. These are both integrated into the Trinity analysis framework to simplify execution.
+
+Try running edgeR using our counts matrix:
 
     %  $TRINITY_HOME/Analysis/DifferentialExpression/run_DE_analysis.pl \
           --matrix Trinity_trans.counts.matrix \
@@ -140,40 +143,45 @@ Examine the contents of the edgeR_trans/ directory.
 
 .
 
-    -rw-rw-r-- 1 genomics genomics  1051 Jan  9 16:48 Trinity_trans.counts.matrix.GSNO_vs_WT.GSNO.vs.WT.EdgeR.Rscript
-    -rw-rw-r-- 1 genomics genomics 60902 Jan  9 16:48 Trinity_trans.counts.matrix.GSNO_vs_WT.edgeR.DE_results
-    -rw-rw-r-- 1 genomics genomics 18537 Jan  9 16:48 Trinity_trans.counts.matrix.GSNO_vs_WT.edgeR.DE_results.MA_n_Volcano.pdf
+    -rw-r--r-- 1 brian brian    998 Jun  1 20:26 Trinity_trans.counts.matrix.GSNO_vs_ph8.GSNO.vs.ph8.EdgeR.Rscript
+    -rw-r--r-- 1 brian brian 734806 Jun  1 20:27 Trinity_trans.counts.matrix.GSNO_vs_ph8.edgeR.DE_results
+    -rw-r--r-- 1 brian brian 159075 Jun  1 20:27 Trinity_trans.counts.matrix.GSNO_vs_ph8.edgeR.DE_results.MA_n_Volcano.pdf
+    -rw-r--r-- 1 brian brian   1002 Jun  1 20:27 Trinity_trans.counts.matrix.GSNO_vs_wt37.GSNO.vs.wt37.EdgeR.Rscript
+    -rw-r--r-- 1 brian brian 736062 Jun  1 20:27 Trinity_trans.counts.matrix.GSNO_vs_wt37.edgeR.DE_results
+    -rw-r--r-- 1 brian brian 162921 Jun  1 20:27 Trinity_trans.counts.matrix.GSNO_vs_wt37.edgeR.DE_results.MA_n_Volcano.pdf
+    -rw-r--r-- 1 brian brian    998 Jun  1 20:27 Trinity_trans.counts.matrix.ph8_vs_wt37.ph8.vs.wt37.EdgeR.Rscript
+    -rw-r--r-- 1 brian brian 740971 Jun  1 20:27 Trinity_trans.counts.matrix.ph8_vs_wt37.edgeR.DE_results
+    -rw-r--r-- 1 brian brian 163615 Jun  1 20:27 Trinity_trans.counts.matrix.ph8_vs_wt37.edgeR.DE_results.MA_n_Volcano.pdf
 
 
-The files '*.DE_results' contain the output from running EdgeR to identify differentially expressed transcripts in each of the pairwise sample comparisons.  Examine the format of one of the files, such as the results from comparing Sp_log to Sp_plat:
+The files '*.DE_results' contain the output from running EdgeR to identify differentially expressed transcripts in each of the pairwise sample comparisons.  Examine the format of one of the files, such as the results from comparing GSNO to wt37:
 
-    % head edgeR_trans/Trinity_trans.counts.matrix.GSNO_vs_WT.edgeR.DE_results | column -t
+    % head edgeR_trans/Trinity_trans.counts.matrix.GSNO_vs_wt37.edgeR.DE_results | column -t 
 
 .
-    
-                            logFC              logCPM            PValue                FDR
-    TRINITY_DN530_c0_g1_i1  8.98959066402695   13.1228060448362  8.32165055033775e-54  5.54221926652494e-51
-    TRINITY_DN589_c0_g1_i1  4.89839016049723   13.2154341051504  7.57411107973887e-53  2.52217898955304e-50
-    TRINITY_DN44_c0_g1_i1   2.69777851490106   14.1332252828559  5.23937214153746e-52  1.16314061542132e-49
-    TRINITY_DN219_c0_g1_i1  5.96230500956404   13.4919132973162  5.11512415417842e-51  8.51668171670708e-49
-    TRINITY_DN513_c0_g1_i1  5.67480055313841   12.8660937412604  1.54064866426519e-44  2.05214402080123e-42
-    TRINITY_DN494_c0_g1_i1  8.97722926993194   13.108274725098   3.6100707178792e-44   4.00717849684591e-42
-    TRINITY_DN365_c0_g1_i1  2.71537635410452   14.0482419858984  8.00431159168039e-41  7.61553074294163e-39
-    TRINITY_DN415_c0_g1_i1  6.96733684710045   12.875060733337   3.67004658844109e-36  3.05531378487721e-34
-    TRINITY_DN59_c0_g1_i1   -3.57509574692798  13.1852604213653  3.74452542871713e-30  2.77094881725068e-28
 
+                               logFC                    logCPM             PValue            FDR
+    TRINITY_DN5022_c0_g2_i1  9.49707206927776   10.8064019152136  2.76394324232293e-290  2.11773331226783e-286
+    TRINITY_DN1623_c0_g1_i1  7.07626413415546   10.7248178757945  1.72659888876553e-263  6.61460034286075e-260
+    TRINITY_DN5038_c0_g1_i1  8.2143888197428    12.590824463825   8.16475148164346e-260  2.08527752841174e-256
+    TRINITY_DN611_c0_g1_i1   6.99748245283561   10.3886702337903  2.35164882236904e-251  4.50458331924789e-248
+    TRINITY_DN1196_c0_g1_i1  7.66693385377398   9.62429477927643  3.14625702637954e-240  4.82132426722401e-237
+    TRINITY_DN235_c0_g1_i1   -6.84340232453515  9.31940620686212  1.2712197490933e-233   1.62334761959215e-230
+    TRINITY_DN6470_c0_g1_i1  -7.52247429960845  7.02692650884081  1.5022536219591e-222   1.64432389306437e-219
+    TRINITY_DN348_c0_g1_i1   -8.34481183802738  7.20863899236057  5.99388275515287e-216  5.74064120874766e-213
+    TRINITY_DN2419_c0_g1_i1  7.87366689800258   8.47510448730953  4.70441688285631e-213  4.00502690627167e-210
 
 These data include the log fold change (logFC), log counts per million (logCPM), P- value from an exact test, and false discovery rate (FDR).
 
 The EdgeR analysis above generated both MA and Volcano plots based on these data. Examine any of these like so:
 
-    %  xpdf edgeR_trans/Trinity_trans.counts.matrix.GSNO_vs_WT.edgeR.DE_results.MA_n_Volcano.pdf
+    %  xpdf edgeR_trans/Trinity_trans.counts.matrix.GSNO_vs_wt37.edgeR.DE_results.MA_n_Volcano.pdf
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/KrumlovTrinityWorkshopJan2016/images/volcano_plots.png" width=450 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/MA_volcano_plot.png" width=450 />
+
 
 The red data points correspond to all those features that were identified as being significant with an FDR <= 0.05.
 
->Exit the chart viewer to continue.
 
 
 Trinity facilitates analysis of these data, including scripts for extracting transcripts that are above some statistical significance (FDR thre
@@ -195,9 +203,7 @@ of the pairwise sample comparisons:
           --samples ../samples.txt \
           -P 1e-3 -C 2 
 
-The above generates several output files with a prefix diffExpr.P1e-3_C2', indicating the parameters chosen for filtering, where P (FDR actuall
-y) is set to 0.001, and fold change (C) is set to 2^(2)  or 4-fold. (These are default parameters for the above script. See script usage before
- applying to your data).
+The above generates several output files with a prefix diffExpr.P1e-3_C2', indicating the parameters chosen for filtering, where P (FDR actually) is set to 0.001, and fold change (C) is set to 2^(2)  or 4-fold. (These are default parameters for the above script).
 
 Included among these files are:
 ‘diffExpr.P1e-3_C2.matrix’ : the subset  of the FPKM matrix corresponding to the DE transcripts identified at this threshold. The number of DE 
@@ -207,23 +213,32 @@ transcripts identified at the specified thresholds can be obtained by examining 
 
 .
 
-    116 diffExpr.P1e-3_C2.matrix
+    2144 diffExpr.P1e-3_C2.matrix
 
-Note, the number of lines in this file includes the top line with column names, so there are actually 115 DE transcripts at this 4-fold and 1e-
-3 FDR threshold cutoff.
+Note, the number of lines in this file includes the top line with column names, so there are actually 2143 DE transcripts at this 4-fold and 1e-3 FDR threshold cutoff.
 
-Also included among these files is a heatmap 'diffExpr.P1e-3_C2.matrix.log2.centered.genes_vs_samples_heatmap.pdf' as shown below, with transcr
-ipts clustered along the vertical axis and samples clustered along the horizontal axis.
+Also included among these files is a heatmap 'diffExpr.P1e-3_C2.matrix.log2.centered.genes_vs_samples_heatmap.pdf' as shown below, with transcripts clustered along the vertical axis and samples clustered along the horizontal axis.
 
      % xpdf diffExpr.P1e-3_C2.matrix.log2.centered.genes_vs_samples_heatmap.pdf
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/KrumlovTrinityWorkshopJan2016/images/DE_genes_heatmap.png" width=450 />
-
-The expression values are plotted in log2 space and mean-centered (mean expression value for each feature is subtracted from each of its expression values in that row), and shows upregulated expression as yellow and downregulated expression as purple. 
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/DE_edgeR_trans_heatmap.png" width=450 />
 
 
->Exit the PDF viewer to continue.
+The expression values are plotted in log2 space and mean-centered (mean expression value for each feature is subtracted from each of its expression values in that row), and shows upregulated expression as yellow and downregulated expression as purple. The data used to generate this heatmap is in file 'diffExpr.P1e-3_C2.matrix.log2.centered.dat' (note the very similar name to the heatmap pdf file). 
 
+Using PtR, we can revise the heatmap view, adjusting the scaling to further brighten those features that are most highly differentially expressed:
+
+    % $TRINITY_HOME/Analysis/DifferentialExpression/PtR  \
+         -m diffExpr.P1e-3_C2.matrix.log2.centered.dat \
+         --gene_dist euclidean --sample_dist euclidean \
+          --heatmap --heatmap_scale_limits "-5,5"
+
+Examine which files were just generated via 'ls -ltr' and view the most recently generated heatmap pdf file:
+
+    %   xpdf diffExpr.P1e-3_C2.matrix.log2.centered.dat.genes_vs_samples_heatmap.pdf
+
+
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/DE_edgeR_trans_heatmap_brightened.png" width=450 />
 
 
 # Functional annotation of transcripts and identified coding regions using Trinotate and TransDecoder
@@ -529,5 +544,4 @@ eg. Under 'Annotation Keyword Search', search for 'transporter'
 eg. Under 'Differential Expression', examine your earlier-defined transcript clusters.  Also, launch MA or Volcano plots to explore the DE data.
 
 We will explore TrinotateWeb functionality together as a group.
-
 
