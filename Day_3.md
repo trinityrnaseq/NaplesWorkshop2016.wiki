@@ -485,8 +485,8 @@ The above file can be very large.  It's often useful to load it into a spreadshe
 
 Let's use the annotation attributes for the transcripts here as 'names' for the transcripts in the Trinotate database.  This will be useful later when using the TrinotateWeb framework.
 
-    %  $TRINOTATE_HOME/util/annotation_importer/import_transcript_names.pl \
-          ../Trinotate.sqlite Trinotate.xls
+    %  /usr/local/src/Trinotate/util/annotation_importer/import_transcript_names.pl \
+          Trinotate.sqlite Trinotate.xls
 
 Nothing exciting to see in running the above command, but know that it's helpful for later on.
 
@@ -497,14 +497,12 @@ Earlier, we generated large sets of tab-delimited files containg lots of data - 
 
 ### Populate the expression data into the Trinotate database
 
-Let's change our working directory back to the Trinotate/ workspace:
+We should still be in our 'workspace/Trinotate' directory for the following.
 
-    % cd ../Trinotate
+Load in the transcript expression data stored in the matrices we built earlier:
 
-Now, load in the transcript expression data stored in the matrices we built earlier:
-
-    %  $TRINOTATE_HOME/util/transcript_expression/import_expression_and_DE_results.pl \
-            --sqlite ../Trinotate.sqlite \
+    %  /usr/local/src/Trinotate/util/transcript_expression/import_expression_and_DE_results.pl \
+            --sqlite Trinotate.sqlite \
             --transcript_mode \
             --samples_file ../samples.txt \
             --count_matrix ../Trinity_trans.counts.matrix \
@@ -512,23 +510,16 @@ Now, load in the transcript expression data stored in the matrices we built earl
 
 Import the DE results from our edgeR_trans/ directory:
 
-    %  $TRINOTATE_HOME/util/transcript_expression/import_expression_and_DE_results.pl \
-           --sqlite ../Trinotate.sqlite \
+    %  /usr/local/src/Trinotate/util/transcript_expression/import_expression_and_DE_results.pl \
+           --sqlite Trinotate.sqlite \
            --transcript_mode \
            --samples_file ../samples.txt \
            --DE_dir ../edgeR_trans
 
-and Import the clusters of transcripts we extracted earlier based on having similar expression profiles across samples:
-
-    %  $TRINOTATE_HOME/util/transcript_expression/import_transcript_clusters.pl \
-           --sqlite ../Trinotate.sqlite \
-           --group_name DE_all_vs_all \
-           --analysis_name diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60 \
-            ../edgeR/diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60/*matrix
 
 And now we'll do the same for our gene-level expression and DE results:
 
-    %  $TRINOTATE_HOME/util/transcript_expression/import_expression_and_DE_results.pl \
+    %  /usr/local/src/Trinotate/util/transcript_expression/import_expression_and_DE_results.pl \
             --sqlite ../Trinotate.sqlite \
             --component_mode \
             --samples_file ../samples.txt \
@@ -536,8 +527,8 @@ And now we'll do the same for our gene-level expression and DE results:
             --fpkm_matrix ../Trinity_genes.TMM.EXPR.matrix
 
 
-    %  $TRINOTATE_HOME/util/transcript_expression/import_expression_and_DE_results.pl \
-           --sqlite ../Trinotate.sqlite \
+    %  /usr/local/src/Trinotate/util/transcript_expression/import_expression_and_DE_results.pl \
+           --sqlite Trinotate.sqlite \
            --component_mode \
            --samples_file ../samples.txt \
            --DE_dir ../edgeR_gene
@@ -551,7 +542,7 @@ At this point, the Trinotate database should be fully populated and ready to be 
 
 TrinotateWeb is web-based software and runs locally on the same hardware we've been running all our computes (as opposed to your typical websites that you visit regularly, such as facebook).  Launch the mini webserver that drives the TrinotateWeb software like so:
 
-    % $TRINOTATE_HOME/run_TrinotateWebserver.pl 3000
+    % /usr/local/src/Trinotate/run_TrinotateWebserver.pl 3000
 
 
 Now, visit the following URL in Google Chrome: <http://localhost:3000/cgi-bin/index.cgi>
