@@ -109,8 +109,20 @@ This should generate a heatmap. (use 'ls -ltr' to find the name of the file, whi
 
     % xpdf Trinity_trans.counts.matrix.log2.sample_cor_matrix.pdf
 
-
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/sample_cor_heatmap.png" width=450 />
+Ideally, you should see that your replicates are well correlated and cluster together according to sample type, being more similar to each other than to the different samples.  This will generally be the case when the signal in the data is strong.  
+
+Another powerful technique for comparing samples and replicates is to use Principal Components Analysis (PCA). Run PCA on your data like so:
+
+    % $TRINITY_HOME/Analysis/DifferentialExpression/PtR\
+           -m Trinity_trans.counts.matrix -s samples.txt\
+           --log2 --CPM --prin_comp 3
+
+This generates a pdf file containing the PCA plots.  Find it by 'ls -ltr' and view it using 'xpdf':
+
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/sample_pca_plot.png" width=450 />
+
+PCA is one of the best ways to identify potentially confounding effects in your data.  If your replicates do not cluster according to sample and instead cluster according to some other aspect such as by the person who processed the replicates, the machine the replicates were sequenced on, etc., then you have batch effects that will need to be accounted for.  It's best to avoid potential batch effects whenever and wherever possible.
 
 ## Differential expression analysis
 To detect differentially expressed transcripts, run the Bioconductor package edgeR using our counts matrix:
