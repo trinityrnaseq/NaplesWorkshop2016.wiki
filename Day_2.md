@@ -224,6 +224,22 @@ The FASTA sequence header for each of the transcripts contains the identifier fo
 
 It is often the case that multiple isoforms will be reconstructed for the same 'gene'.  Here, the 'gene' identifier corresponds to the prefix of the transcript identifier, such as 'TRINITY_DN506_c0_g1', and the different isoforms for that 'gene' will contain different isoform numbers in the suffix of the identifier (eg. TRINITY_DN506_c0_g1_i1 and TRINITY_DN506_c0_g1_i2 would be two different isoform sequences reconstructed for the single gene TRINITY_DN506_c0_g1).  It is useful to perform certain downstream analyses, such as differential expression, at both the 'gene' and at the 'isoform' level.
 
+
+####  Switch to using a more complete assembly (provided)
+
+Now that you've gotten the 'Trinity assembly experience', let's switch to using a more complete assembly that was generated using 18M total PE reads (2M per replicate * 3 samples * 3 replicates per sample).  
+
+First, to avoid confusion, delete your 'test_trinity_outdir/' directory, recursively.
+
+    % rm -rf test_trinity_outdir/
+
+Then, copy over the following Trinity assembly to your workspace:
+
+    % cp /usr/local/data/trinity_data/Trinity.fasta .
+
+We'll use this Trinity.fasta file for all further studies below.
+
+
 (***** possibly include bandage ******)
 
 
@@ -236,57 +252,56 @@ There are several ways to quantitatively as well as qualitatively assess the ove
 
 You can count the number of assembled transcripts by using 'grep' to retrieve only the FASTA header lines and piping that output into 'wc' (word count utility) with the '-l' parameter to just count the number of lines.
 
-    % grep '>' test_trinity_outdir/Trinity.fasta | wc -l
+    % grep '>' Trinity.fasta | wc -l
 
 >How many were assembled?
 
-It's useful to know how many transcript contigs were assembled, but it's not very informative.  The deeper you sequence, the more transcript contigs you will be able to reconstruct.  It's not unusual to assemble over a million transcript contigs with very deep data sets and complex transcriptomes, but as you 'll see below (in the section containing the more informative guide to assembly assessment) a fraction of the transcripts generally best represent the input RNA-Seq reads.
+It's useful to know how many transcript contigs were assembled, but it's not very informative.  The deeper you sequence, the more transcript contigs you will be able to reconstruct.  It's not unusual to assemble over a million transcript contigs with very deep data sets and complex transcriptomes, but as you'll see below (in the section containing the more informative guide to assembly assessment) a fraction of the transcripts generally best represent the input RNA-Seq reads.
 
 
 #### Examine assembly stats
 
 Capture some basic statistics about the Trinity assembly:
 
-     % $TRINITY_HOME/util/TrinityStats.pl trinity_out_dir/Trinity.fasta
+     % $TRINITY_HOME/util/TrinityStats.pl Trinity.fasta
 
-which should generate data like so.  Note your numbers may vary slightly, as the assembly results are not deterministic.
-
+.
 
     ################################
-    ## Counts of transcripts, etc. 
+    ## Counts of transcripts, etc.
     ################################
-    Total trinity 'genes':      695
-    Total trinity transcripts:  695
-    Percent GC: 44.43
-
+    Total trinity 'genes':	7648
+    Total trinity transcripts:	7719
+    Percent GC: 38.88
+    
     ########################################
     Stats based on ALL transcript contigs:
     ########################################
 
-        Contig N10: 656
-        Contig N20: 511
-        Contig N30: 420
-        Contig N40: 337
-        Contig N50: 284
-
-        Median contig length: 214
-        Average contig: 274.44
-        Total assembled bases: 190738
-
-
+	Contig N10: 4318
+	Contig N20: 3395
+	Contig N30: 2863
+	Contig N40: 2466
+	Contig N50: 2065
+    
+	Median contig length: 1038
+	Average contig: 1354.26
+	Total assembled bases: 10453524
+    
+    
     #####################################################
     ## Stats based on ONLY LONGEST ISOFORM per 'GENE':
     #####################################################
-
-        Contig N10: 656
-        Contig N20: 511
-        Contig N30: 420
-        Contig N40: 337
-        Contig N50: 284
-
-        Median contig length: 214
-        Average contig: 274.44
-        Total assembled bases: 190738
+    
+	Contig N10: 4317
+	Contig N20: 3375
+	Contig N30: 2850
+	Contig N40: 2458
+	Contig N50: 2060
+    
+	Median contig length: 1044
+	Average contig: 1354.49
+	Total assembled bases: 10359175
 
 
 The total number of reconstructed transcripts should match up identically to what we counted earlier with our simple 'grep | wc' command.  The total number of 'genes' is also reported - and simply involves counting up the number of unique transcript identifier prefixes (without the _i isoform numbers).  When the 'gene' and 'transcript' identifiers differ, it's due to transcripts being reported as alternative isoforms for the same gene.  In our tiny example data set, we unfortunately do not reconstruct any alternative isoforms, and note that alternative splicing in this yeast species may be fairly rare. Tackling an insect or mammal transcriptome would be expected to yeild many alternative isoforms.
@@ -311,12 +326,12 @@ We now move into the section containing more meaningful metrics for evaluating y
 
 A high quality transcriptome assembly is expected to have strong representation of the reads input to the assembler.  By aligning the RNA-Seq reads back to the transcriptome assembly, we can quantify read representation.  In Trinity, we have a script that will align each of the fastq files of the paired read set to the assembly separately, and then link up the pairs. This way, we can count the number of reads that are found as properly paired alignments in addition to those that align to separate contigs (improperly paired), in addition to those cases where only one of the paired reads (the left or the right read of the pair) aligns to a contig.  Run the following, which wraps the Bowtie software to do the read alignments:
 
+>Note, for the sake of time and compute resources, we'll run this on the small set of reads we extracted earlier, but normally you would run this on each of your sets of reads.
 
     %  $TRINITY_HOME/util/bowtie_PE_separate_then_join.pl \
-          --target trinity_out_dir/Trinity.fasta \
+          --target Trinity.fasta \
           --seqType fq \
-          --left data/wt_SRR1582651_1.fastq \
-          --right data/wt_SRR1582651_2.fastq \
+          --left left.100k.fastq --right right.100k.fastq \
           --aligner bowtie -- -p 2 --all --best --strata -m 300
 
 
@@ -333,15 +348,15 @@ Among the outputs, you should find a name-sorted bam file (where aligned reads a
 
 .
 
-    #read_type  count   pct
-    improper_pairs      3552    50.40
-    proper_pairs        2580    36.61
-    right_only  527     7.48
-    left_only   388     5.51
+    #read_type	count	pct
+    proper_pairs	96611	97.38
+    improper_pairs	868	0.87
+    left_only	867	0.87
+    right_only	867	0.87
     
-    Total aligned reads: 7047
+    Total aligned rnaseq fragments: 99213
 
-Generally, in a high quality assembly, you would expect to see at least ~70% and at least ~70% of the reads to exist as proper pairs. Our tiny read set used here in this workshop does not provide us with a high quality assembly, as only 36% of aligned reads are mapped as proper pairs, and half of aligned reads (50%) are found as 'improper_pairs', indicating that both paired reads align to the assembly, but they align to different transcript contigs - which is usually the sign of a fractured assembly. In this case, deeper sequencing and assembly of more reads would be expected to lead to major improvements here.
+Generally, in a high quality assembly, you would expect to see at least ~70% and at least ~70% of the reads to exist as proper pairs. If you find a large number of 'improper_pairs', it generally indicates that both paired reads align to the assembly, but they align to different transcript contigs - which is usually the sign of a fractured assembly. In that case, deeper sequencing and assembly of more reads would be expected to lead to major improvements here.
 
 
 #### Assess number of full-length coding transcripts
@@ -389,38 +404,36 @@ To estimate the expression levels of the Trinity-reconstructed transcripts, we u
 
 We include a script to faciliate running of RSEM on Trinity transcript assemblies.  The script we execute below will run the Bowtie aligner to align reads to the Trinity transcripts, and RSEM will then evaluate those alignments to estimate expression values.  Again, we need to run this separately for each sample and biological replicate (ie. each pair of fastq files).
 
-Let's start with one of the GSNO treatment fastq pairs like so:
+Let's start with one of the wt37 fastq pairs like so:
 
      %  $TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq \
-             --left data/GSNO_SRR1582648_1.fastq \
-             --right data/GSNO_SRR1582648_2.fastq  \
-             --transcripts trinity_out_dir/Trinity.fasta  \
-             --output_prefix GSNO_SRR1582648 \
+             --left wt37_rep1_1.fastq  \
+             --right wt37_rep1_2.fastq  \
+             --transcripts Trinity.fasta  \
+             --output_prefix wt37_rep1 \
              --est_method RSEM  --aln_method bowtie \
-             --trinity_mode --prep_reference --coordsort_bam \
-             --output_dir GSNO_SRR1582648.RSEM
+             --trinity_mode  \
+             --output_dir wt37_rep1_rsem \
+             --prep_reference
 
-The outputs generated from running the command above will exist in the GSNO_SRR1582648.RSEM/ directory, as we indicate with the --output_dir parameter above.
+The outputs generated from running the command above will exist in the wt37_rep1_rsem/ directory, as we indicate with the --output_dir parameter above.   Since this is the first time we're running RSEM, we need to prepare the Trinity.fasta file for alignment with the bowtie software, and so we'll simply include the --prep_reference parameter to invoke that functionality.
 
 The primary output generated by RSEM is the file containing the expression values for each of the transcripts.  Examine this file like so:
 
-     % head GSNO_SRR1582648.RSEM/GSNO_SRR1582648.isoforms.results | column -t
+     % head wt37_rep1_rsem/wt37_rep1.isoforms.results | column -t
 
 and you should see the top of a tab-delimited file:
 
-
-
-    transcript_id           gene_id              length  effective_length  expected_count  TPM      FPKM      IsoPct
-    TRINITY_DN0_c0_g1_i1    TRINITY_DN0_c0_g1    328     198.75            29.00           9093.16  43883.19  100.00
-    TRINITY_DN0_c0_g2_i1    TRINITY_DN0_c0_g2    329     199.75            0.00            0.10     0.48      100.00
-    TRINITY_DN100_c0_g1_i1  TRINITY_DN100_c0_g1  198     69.79             1.00            892.99   4309.53   100.00
-    TRINITY_DN101_c0_g1_i1  TRINITY_DN101_c0_g1  233     104.12            2.00            1197.08  5777.04   100.00
-    TRINITY_DN102_c0_g1_i1  TRINITY_DN102_c0_g1  198     69.79             0.00            0.00     0.00      0.00
-    TRINITY_DN103_c0_g1_i1  TRINITY_DN103_c0_g1  346     216.72            7.00            2012.95  9714.40   100.00
-    TRINITY_DN104_c0_g1_i1  TRINITY_DN104_c0_g1  264     134.91            1.00            461.94   2229.29   100.00
-    TRINITY_DN105_c0_g1_i1  TRINITY_DN105_c0_g1  540     410.62            19.00           2883.65  13916.35  100.00
-    TRINITY_DN106_c0_g1_i1  TRINITY_DN106_c0_g1  375     245.67            3.00            761.01   3672.58   100.00
-
+    transcript_id            gene_id               length  effective_length  expected_count  TPM     FPKM    IsoPct
+    TRINITY_DN0_c0_g1_i1     TRINITY_DN0_c0_g1     2010    1881.38           225.00          72.01   65.65   100.00
+    TRINITY_DN0_c0_g2_i1     TRINITY_DN0_c0_g2     2011    1882.38           0.00            0.00    0.00    100.00
+    TRINITY_DN1000_c0_g1_i1  TRINITY_DN1000_c0_g1  1664    1535.38           208.00          81.57   74.37   100.00
+    TRINITY_DN1001_c0_g1_i1  TRINITY_DN1001_c0_g1  2948    2819.38           8.00            1.71    1.56    100.00
+    TRINITY_DN1002_c0_g1_i1  TRINITY_DN1002_c0_g1  351     222.54            1.00            2.71    2.47    100.00
+    TRINITY_DN1003_c0_g1_i1  TRINITY_DN1003_c0_g1  1913    1784.38           91.00           30.71   28.00   100.00
+    TRINITY_DN1004_c0_g1_i1  TRINITY_DN1004_c0_g1  2395    2266.38           167.00          44.37   40.45   100.00
+    TRINITY_DN1005_c0_g1_i1  TRINITY_DN1005_c0_g1  3076    2947.38           425.00          86.82   79.16   100.00
+    TRINITY_DN1006_c0_g1_i1  TRINITY_DN1006_c0_g1  1141    1012.38           253.00          150.47  137.19  100.00
 
 The key columns in the above RSEM output are the transcript identifier, the 'expected_count' corresponding to the number of RNA-Seq fragments predicted to be derived from that transcript, and the 'TPM' or 'FPKM' columns, which provide normalized expression values for the expression of that transcript in the sample.  
 
@@ -430,38 +443,63 @@ TPM 'transcripts per million' is generally the favored metric, as all TPM values
 
 Note, a similar RSEM outputted gene expression file exists for the 'gene' level expression data. For example:
 
-    %  head GSNO_SRR1582648.RSEM/GSNO_SRR1582648.genes.results | column -t
+    %  head wt37_rep1_rsem/wt37_rep1.genes.results | column -t 
 
 .
 
-    gene_id              transcript_id(s)        length  effective_length  expected_count  TPM      FPKM
-    TRINITY_DN0_c0_g1    TRINITY_DN0_c0_g1_i1    328.00  198.75            29.00           9093.16  43883.19
-    TRINITY_DN0_c0_g2    TRINITY_DN0_c0_g2_i1    329.00  199.75            0.00            0.10     0.48
-    TRINITY_DN100_c0_g1  TRINITY_DN100_c0_g1_i1  198.00  69.79             1.00            892.99   4309.53
-    TRINITY_DN101_c0_g1  TRINITY_DN101_c0_g1_i1  233.00  104.12            2.00            1197.08  5777.04
-    TRINITY_DN102_c0_g1  TRINITY_DN102_c0_g1_i1  198.00  69.79             0.00            0.00     0.00
-    TRINITY_DN103_c0_g1  TRINITY_DN103_c0_g1_i1  346.00  216.72            7.00            2012.95  9714.40
-    TRINITY_DN104_c0_g1  TRINITY_DN104_c0_g1_i1  264.00  134.91            1.00            461.94   2229.29
-    TRINITY_DN105_c0_g1  TRINITY_DN105_c0_g1_i1  540.00  410.62            19.00           2883.65  13916.35
-    TRINITY_DN106_c0_g1  TRINITY_DN106_c0_g1_i1  375.00  245.67            3.00            761.01   3672.58
+
+    gene_id               transcript_id(s)         length   effective_length  expected_count  TPM     FPKM
+    TRINITY_DN0_c0_g1     TRINITY_DN0_c0_g1_i1     2010.00  1881.38           225.00          72.01   65.65
+    TRINITY_DN0_c0_g2     TRINITY_DN0_c0_g2_i1     2011.00  1882.38           0.00            0.00    0.00
+    TRINITY_DN1000_c0_g1  TRINITY_DN1000_c0_g1_i1  1664.00  1535.38           208.00          81.57   74.37
+    TRINITY_DN1001_c0_g1  TRINITY_DN1001_c0_g1_i1  2948.00  2819.38           8.00            1.71    1.56
+    TRINITY_DN1002_c0_g1  TRINITY_DN1002_c0_g1_i1  351.00   222.54            1.00            2.71    2.47
+    TRINITY_DN1003_c0_g1  TRINITY_DN1003_c0_g1_i1  1913.00  1784.38           91.00           30.71   28.00
+    TRINITY_DN1004_c0_g1  TRINITY_DN1004_c0_g1_i1  2395.00  2266.38           167.00          44.37   40.45
+    TRINITY_DN1005_c0_g1  TRINITY_DN1005_c0_g1_i1  3076.00  2947.38           425.00          86.82   79.16
 
 
+## Transcript expression quantitation using Kallisto
 
-### Run RSEM on each of the remaining five pairs of samples.
+Kallisto is a newly developed tool for doing rna-seq based quantitation of transcript expression. It is both very accurate and very fast.  Try running kallisto on this same set of reads for the sake of comparison.
+
+     %  $TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq \
+             --left wt37_rep1_1.fastq  \
+             --right wt37_rep1_2.fastq  \
+             --transcripts Trinity.fasta  \
+             --output_prefix wt37_rep1 \
+             --est_method kallisto \
+             --trinity_mode  \
+             --output_dir wt37_rep1_kallisto \
+             --prep_reference
+
+### Run RSEM on each of the remaining pairs of samples.
 
 Running this on all the samples can be montonous, and with many more samples, advanced users would generally write a short script to fully automate this process.  We won't be scripting here, but instead just directly execute abundance estimation just as we did above but on the other five pairs of fastq files.  We'll examine the outputs of each in turn, as a sanity check and also just for fun.
 
+Process fastq wt37_rep2:
 
-Process fastq pair 2:
-
-     % $TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq  \
-             --left data/GSNO_SRR1582646_1.fastq \
-             --right data/GSNO_SRR1582646_2.fastq \
-             --transcripts trinity_out_dir/Trinity.fasta \
-             --output_prefix GSNO_SRR1582646 \
+      %  $TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq \
+             --left wt37_rep2_1.fastq  \
+             --right wt37_rep2_2.fastq  \
+             --transcripts Trinity.fasta  \
+             --output_prefix wt37_rep2 \
              --est_method RSEM  --aln_method bowtie \
-             --trinity_mode --prep_reference --coordsort_bam  \
-             --output_dir GSNO_SRR1582646.RSEM
+             --trinity_mode  \
+             --output_dir wt37_rep2_rsem 
+       
+
+
+Process fastq wt37_rep3:
+
+     %  $TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq \
+             --left wt37_rep3_1.fastq  \
+             --right wt37_rep3_2.fastq  \
+             --transcripts Trinity.fasta  \
+             --output_prefix wt37_rep3 \
+             --est_method RSEM  --aln_method bowtie \
+             --trinity_mode  \
+             --output_dir wt37_rep3_rsem 
 
 
 Process fastq pair 3:
@@ -472,8 +510,9 @@ Process fastq pair 3:
         --transcripts trinity_out_dir/Trinity.fasta  \
         --output_prefix GSNO_SRR1582647 \
         --est_method RSEM --aln_method bowtie --trinity_mode \
-        --prep_reference --coordsort_bam  \
+        --prep_reference \
         --output_dir GSNO_SRR1582647.RSEM
+
 Now we're done with processing the GSNO-treated biological replicates, and we'll proceed to now run abundance estimations for the WT samples.
 
 Process fastq pair 4:
