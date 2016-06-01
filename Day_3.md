@@ -230,8 +230,9 @@ Using PtR, we can revise the heatmap view, adjusting the scaling to further brig
 
     % $TRINITY_HOME/Analysis/DifferentialExpression/PtR  \
          -m diffExpr.P1e-3_C2.matrix.log2.centered.dat \
+         -s ../samples.txt \
          --gene_dist euclidean --sample_dist euclidean \
-          --heatmap --heatmap_scale_limits "-5,5"
+          --heatmap --heatmap_scale_limits "-4,4"
 
 Examine which files were just generated via 'ls -ltr' and view the most recently generated heatmap pdf file:
 
