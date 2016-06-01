@@ -57,6 +57,38 @@ The condition name (left column) can be named more or less arbitrarily but shoul
 
 ## Unsupervised Data Exploration
 
+Before delving into differential expression analysis, you should examine your data to determine if there are any confounding issues. For example, your experimental replicates should look highly similar, and they should ideally be more similar to each other than to different sample types, assuming that the signal in the data is stronger than noise.
+
+Trinity comes with a 'PtR' script that we use to simplify making various charts and plots based on a matrix input file. We'll use PtR for our plotting below. Note, PtR uses the 'R' software and environment, essentially generating an R script to generate an image file in pdf format, which you can view using the 'xpdf' utility.
+
+### Compare your replicates
+
+Run the following to compare your biological replicates:
+
+    % $TRINITY_HOME/Analysis/DifferentialExpression/PtR \
+     -m Trinity_trans.counts.matrix -s samples.txt \
+     --log2 --compare_replicates 
+
+This should have generated pdf files, with one pdf report for each of your sample types.  See what files were most recently created (via. 'ls -ltr') and you should find the following:
+
+    -rw-r--r-- 1 brian brian    480868 Jun  1 19:26 wt37.rep_compare.pdf
+    -rw-r--r-- 1 brian brian    474434 Jun  1 19:26 GSNO.rep_compare.pdf
+    -rw-r--r-- 1 brian brian    479867 Jun  1 19:26 ph8.rep_compare.pdf
+
+View each of these reports using 'xpdf'.  For example:
+
+    % xpdf wt37.rep_compare.pdf
+
+You should be viewing a multi-page pdf report file, where the views are in the following order:
+
+<image sum_replicate_frag_counts.png>   counts of reads mapping to transcripts.
+
+<replicate_pairwise_scatter_plots.png>
+
+<replicate_pairwise_MA_plots.png>
+
+<replicate_correlation_heatmap.png>
+
 
 
 
