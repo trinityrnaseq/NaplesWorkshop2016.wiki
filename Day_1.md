@@ -27,3 +27,7 @@
 
     type part of a filename, hit tab, and should auto-expand
 
+
+# column -t 
+
+  cat tab_delimited.txt | column -t 
