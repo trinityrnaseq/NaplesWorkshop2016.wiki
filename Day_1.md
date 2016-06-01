@@ -30,7 +30,7 @@
 
 # column -t 
 
-  cat tab_delimited.txt | column -t 
+   cat tab_delimited.txt | column -t 
 
 # using '\' escape for formatting commands
 
@@ -39,6 +39,6 @@
 
 # using backticks
 
-   echo `pwd`/filename
+    echo `pwd`/filename
 
 
