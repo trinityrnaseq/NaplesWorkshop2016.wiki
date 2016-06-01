@@ -62,3 +62,9 @@
 
      ~
 
+# various ways of listing files
+
+  ls
+  ls -1   # single column listing
+  ls -l   # long listing
+  ls -ltr  # by time, newest at bottom
