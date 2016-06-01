@@ -1,15 +1,21 @@
 # Expression analysis and functional annotation
 
-A plethora of tools are currently available for identifying differentially expressed transcripts based on RNA-Seq data, and of these, edge
-R is one of the most popular and most accurate.  The edgeR software is part of the R Bioconductor package, and we provide support for usin
-g it in the Trinity package. 
+A plethora of tools are currently available for identifying differentially expressed transcripts based on RNA-Seq data, and of these, edgeR and DESeq2 are very popular and very accurate.  The edgeR software is part of the R Bioconductor package, and we provide support for using it in the Trinity package. 
 
-Having biological replicates for each of your samples is crucial for accurate detection of differentially expressed transcripts.  In our d
-ata set, we have three biological replicates for each of our conditions, and in general, having three or more replicates for each experime
-ntal condition is highly recommended.
+Having biological replicates for each of your samples is crucial for accurate detection of differentially expressed transcripts.  In our data set, we have three biological replicates for each of our conditions, and in general, having three or more replicates for each experimental condition is highly recommended.
 
-Create a samples.txt file containing the contents below (tab-delimited), indicating the name of the condition followed by the name of the 
-biological replicate.   Verify the contents of the file using 'cat':
+Create a samples.txt file containing the contents below (tab-delimited), indicating the name of the condition followed by the name of the biological replicate.   The replicate names must match up with the column headings of your counts matrix:
+
+    %  head -n1 Trinity_trans.counts.matrix
+
+.
+
+   wt37_rep1_kallisto	wt37_rep2_kallisto	wt37_rep3_kallisto	GSNO_rep1_kallisto	GSNO_rep2_kallisto	GSNO_rep3_kallisto	ph8_rep1_kallisto	ph8_rep2_kallisto	ph8_rep3_kallisto
+
+
+
+
+Verify the contents of the file using 'cat':
 
 
 **Use your favorite unix text editor (eg. emacs, vim, pico, or nano) to create the file 'samples.txt' containing the tab-delimited content
@@ -43,6 +49,12 @@ There, you should find '^I' at the position of a tab character, and you'll find 
 
 
 The condition name (left column) can be named more or less arbitrarily but should reflect your experimental condition. Importantly, the replicate names (right column) need to match up exactly with the column headers of your RNA-Seq counts matrix.
+
+
+## Unsupervised Data Exploration
+
+
+
 
 To detect differentially expressed transcripts, run the Bioconductor package edgeR using our counts matrix:
 
