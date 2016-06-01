@@ -512,7 +512,7 @@ and similarly, we have a file containing the 'gene' level expression estimates:
 
 #### Run kallisto on each of the remaining pairs of samples.
 
-Running this on all the samples can be montonous, and with many more samples, advanced users would generally write a short script to fully automate this process.  We won't be scripting here, but instead just directly execute abundance estimation just as we did above but on the other five pairs of fastq files.  We'll examine the outputs of each in turn, as a sanity check and also just for fun.
+Running this on all the samples can be monotonous, and with many more samples, advanced users would generally write a short script to fully automate this process.  We won't be scripting here, but instead just directly execute abundance estimation just as we did above but on the other five pairs of fastq files.  We'll examine the outputs of each in turn, as a sanity check and also just for fun.
 
 Abundance estimates for wt37_rep2:
 
@@ -639,7 +639,7 @@ You should find a matrix file called 'Trinity_trans.counts.matrix', which contai
 
 .
 
-                           wt37_rep1_kallisto       wt37_rep2_kallisto  wt37_rep3_kallisto  GSNO_rep1_kallisto  GSNO_rep2_kallisto  GSNO_rep3_kallisto  ph8_rep1_kallisto  ph8_rep2_kallisto  ph8_rep3_kallisto
+                      wt37_rep1_kallisto       wt37_rep2_kallisto  wt37_rep3_kallisto  GSNO_rep1_kallisto  GSNO_rep2_kallisto  GSNO_rep3_kallisto  ph8_rep1_kallisto  ph8_rep2_kallisto  ph8_rep3_kallisto
     TRINITY_DN323_c0_g1_i1   846                 782                 792                 1403                1397                1062               1296               1291               1382
     TRINITY_DN2438_c0_g1_i1  418                 364                 353                 13                  10                  11                 72                 74                 58
     TRINITY_DN4819_c0_g1_i1  136                 128                 165                 58                  64                  52                 84                 94                 66
@@ -662,7 +662,7 @@ You should find a matrix file called 'Trinity_trans.counts.matrix', which contai
 
 You'll see that the above matrix has integer values representing the number of RNA-Seq paired-end fragments that are estimated to have been derived from that corresponding transcript in each of the samples.  Don't be surprised if you see some values that are not exact integers but rather fractional read counts. This happens if there are multiply-mapped reads (such as to common sequence regions of different isoforms), in which case the multiply-mapped reads are fractionally assigned to the corresponding transcripts according to their maximum likelihood.
 
-The counts matrix will be used by edgeR (or other tools in Bioconductor) for statistical analysis and identifying significantly differentially expressed transcripts.
+The counts matrix will be used by edgeR (or other tools in Bioconductor, eg. DESeq2) for statistical analysis and identifying significantly differentially expressed transcripts.
 
 
 Now take a look at the first few lines of the normalized expression matrix:
@@ -671,61 +671,32 @@ Now take a look at the first few lines of the normalized expression matrix:
 
 .
 
-                   GSNO_SRR1582646         GSNO_SRR1582648  GSNO_SRR1582647  wt_SRR1582649  wt_SRR1582650  wt_SRR1582651
-    TRINITY_DN562_c0_g1_i1  0.000            0.000            0.000          1846.402       1856.485       5781.775
-    TRINITY_DN355_c0_g1_i1  0.000            0.000            988.094        2064.647       0.000          1438.325
-    TRINITY_DN512_c0_g1_i1  0.000            942.340          857.337        0.000          0.000          0.000
-    TRINITY_DN229_c0_g1_i1  1133.767         0.000            0.000          2180.404       4494.880       3070.453
-    TRINITY_DN252_c0_g1_i1  588.191          618.376          553.033        1192.466       1884.940       2239.189
-    TRINITY_DN585_c0_g1_i1  0.000            0.000            0.000          1805.632       1876.280       2450.393
-    TRINITY_DN417_c0_g1_i1  0.000            0.000            0.000          0.000          3815.064       0.000
-    TRINITY_DN453_c0_g1_i1  0.000            0.000            0.000          963.468        1997.034       2648.649
-    TRINITY_DN620_c0_g1_i1  815.183          1183.354         1038.497       862.938        307.195        0.000
-    TRINITY_DN99_c0_g1_i1   549.958          580.382          0.000          560.178        0.000          1385.479
-    TRINITY_DN300_c0_g1_i1  0.000            1692.066         1582.840       0.000          1633.715       0.000
-    TRINITY_DN283_c0_g1_i1  0.000            0.000            0.000          2509.538       871.787        1118.658
-    TRINITY_DN80_c0_g1_i1   517.487          573.320          1372.092       1398.262       1201.176       865.462
-    TRINITY_DN460_c0_g1_i1  352.570          0.000            335.331        2582.546       392.798        1695.573
-    TRINITY_DN604_c0_g1_i1  1207.129         0.000            1112.027       0.000          0.000          0.000
-    TRINITY_DN472_c0_g1_i1  827.918          1773.521         784.819        2147.171       1368.051       1012.131
-    TRINITY_DN621_c0_g1_i1  552.234          405.177          707.408        592.076        422.986        1256.485
-    TRINITY_DN553_c0_g1_i1  491.036          1042.954         463.655        504.082        0.000          1222.161
-    TRINITY_DN615_c0_g1_i1  0.000            989.753          902.430        0.000          0.000          2596.428
-
+                       wt37_rep1_kallisto       wt37_rep2_kallisto  wt37_rep3_kallisto  GSNO_rep1_kallisto  GSNO_rep2_kallisto  GSNO_rep3_kallisto  ph8_rep1_kallisto  ph8_rep2_kallisto  ph8_rep3_kallisto
+     TRINITY_DN323_c0_g1_i1   48.683              46.605              41.263              86.390              84.111              80.252             61.934             65.842             70.628
+    TRINITY_DN2438_c0_g1_i1  171.798             155.077             134.165             5.737               4.305               5.934              25.409             27.508             21.668
+    TRINITY_DN4819_c0_g1_i1  174.458             170.392             206.578             80.622              86.288              87.534             100.517            114.944            81.709
+    TRINITY_DN1223_c0_g1_i1  9.443               5.597               7.932               8.778               12.765              3.540              1.265              1.291              3.924
+    TRINITY_DN1807_c0_g1_i1  460.899             512.190             398.106             128.816             119.278             129.182            75.552             46.366             55.530
+    TRINITY_DN3825_c0_g1_i1  55.670              51.695              54.804              23.199              26.546              21.927             30.905             32.804             30.138
+    TRINITY_DN669_c0_g4_i1   0.003               0.000               0.000               0.030               0.000               63.483             0.013              0.002              0.021
+    TRINITY_DN3817_c0_g1_i1  64.563              83.701              91.291              229.767             234.888             203.669            571.770            605.334            644.361
+    TRINITY_DN4696_c0_g1_i1  8.421               3.359               2.431               18.823              21.049              22.951             23.334             14.851             15.554
+    TRINITY_DN5720_c0_g1_i1  379.156             426.502             426.032             724.456             742.406             764.476            301.634            342.615            345.989
+    TRINITY_DN246_c0_g2_i1   6.725               0.000               0.000               0.000               3.188               0.000              0.000              0.000              0.000
+    TRINITY_DN2531_c0_g1_i1  0.000               5.021               0.000               72.715              90.670              71.765             10.387             21.234             16.164
+    TRINITY_DN7039_c0_g1_i1  13.139              9.054               15.705              14.395              9.252               17.241             13.042             13.197             6.704
+    TRINITY_DN1166_c0_g1_i1  18.340              23.459              13.162              5.262               5.767               13.639             6.958              8.951              6.758
+    TRINITY_DN5294_c0_g1_i1  42.611              32.210              51.411              115.848             113.451             108.366            239.727            215.991            226.430
+    TRINITY_DN2674_c0_g1_i1  8.249               2.830               17.239              12.135              8.750               10.830             8.399              0.000              0.000
+    TRINITY_DN707_c0_g1_i1   55.410              57.119              51.400              19.290              22.477              20.947             47.524             47.161             40.285
+    TRINITY_DN4048_c0_g1_i1  1623.714            1394.333            1431.606            10443.192           9829.451            10882.371          4056.834           4427.397           4434.405
+    TRINITY_DN513_c0_g1_i1   17.091              11.214              15.076              38.860              41.542              40.142             25.866             23.063             25.006
+               
 
 These are the normalized expression values, which have been further cross-sample normalized using TMM normalization to adjust for any differences in sample composition.  TMM normalization assumes that most transcripts are not differentially expressed, and linearly scales the expression values of samples to better enforce this property.  TMM normalization is described in [A scaling normalization method for differential expression analysis of RNA-Seq data, Robinson and Oshlack, Genome Biology 2010](http://www.genomebiology.com/2010/11/3/R25).
 
 We use the TMM-normalized expression matrix when plotting expression values in heatmaps and other expression analyses.
 
-### Rinse and repeat: Generate the 'gene' count and expression matrices
-
-It's useful to perform certain downstream analyses, such as differential expression, based on 'gene' level features in addition to the transcript (isoform) level features.
-
-The above RSEM quantitation generated 'gene' expression estimates in addition to the 'isoform' estimates.  The 'gene' estimates are in output files named '*.genes.results' instead of the '*.isoforms.results', and the output formats are similar.
-
-You should now be in the '/home/genomics/workshop_data/transcriptomics/KrumlovTrinityWorkshopJan2016' directory. (You can verify this with the 'pwd' command).
-
-Build a 'gene' expression count matrix and TMM-normalized expression matrix like so:
-
-    % $TRINITY_HOME/util/abundance_estimates_to_matrix.pl --est_method RSEM \
-      --out_prefix Trinity_genes \
-      GSNO_SRR1582648.RSEM/GSNO_SRR1582648.genes.results \
-      GSNO_SRR1582646.RSEM/GSNO_SRR1582646.genes.results \
-      GSNO_SRR1582647.RSEM/GSNO_SRR1582647.genes.results \
-      wt_SRR1582649.RSEM/wt_SRR1582649.genes.results \
-      wt_SRR1582651.RSEM/wt_SRR1582651.genes.results \
-      wt_SRR1582650.RSEM/wt_SRR1582650.genes.results
-
-Now, you should find the following matrices in your working directory:
-
-    % ls -1 | grep gene | grep matrix
-
-.
-
-    Trinity_genes.TMM.EXPR.matrix
-    Trinity_genes.counts.matrix
-
-We'll use these later as a target of our DE analysis, in addition to our transcript matrices.
 
 
 ### Another look at assembly quality statistics: ExN50
