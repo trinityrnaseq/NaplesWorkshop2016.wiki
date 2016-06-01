@@ -1,6 +1,6 @@
 # Expression analysis and functional annotation
 
-A plethora of tools are currently available for identifying differentially expressed transcripts based on RNA-Seq data, and of these, edgeR and DESeq2 are very popular and very accurate.  The edgeR software is part of the R Bioconductor package, and we provide support for using it in the Trinity package. 
+A plethora of tools are currently available for identifying differentially expressed transcripts based on RNA-Seq data, and of these, edgeR and DESeq2 are very popular and highly accurate.  The edgeR software is part of the R Bioconductor package, and we provide support for using it in the Trinity package. 
 
 Having biological replicates for each of your samples is crucial for accurate detection of differentially expressed transcripts.  In our data set, we have three biological replicates for each of our conditions, and in general, having three or more replicates for each experimental condition is highly recommended.
 
