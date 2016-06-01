@@ -473,85 +473,145 @@ Kallisto is a newly developed tool for doing rna-seq based quantitation of trans
              --output_dir wt37_rep1_kallisto \
              --prep_reference
 
-### Run RSEM on each of the remaining pairs of samples.
+In the case of kallisto, you'll find the transcript expression results in the file 'wt37_rep1_kallisto/abundance.tsv'.  View it like so:
+
+    % head wt37_rep1_kallisto/abundance.tsv | column -t
+
+.
+
+    target_id               length  eff_length  est_counts   tpm
+    TRINITY_DN144_c0_g1_i1  4833    4703.42     138          16.266
+    TRINITY_DN144_c0_g2_i1  2228    2098.42     0.000103136  2.72479e-05
+    TRINITY_DN179_c0_g1_i1  1524    1394.42     227          90.2502
+    TRINITY_DN159_c0_g1_i1  659     529.534     7.75713      8.12123
+    TRINITY_DN159_c0_g2_i1  247     119.949     0.24287      1.12251
+    TRINITY_DN153_c0_g1_i1  2378    2248.42     16           3.9451
+    TRINITY_DN130_c0_g1_i1  215     89.2898     776          4818.09
+    TRINITY_DN130_c1_g1_i1  295     166.986     216          717.115
+    TRINITY_DN106_c0_g1_i1  4442    4312.42     390          50.137
+
+and similarly, we have a file containing the 'gene' level expression estimates:
+
+    % head wt37_rep1_kallisto/abundance.tsv.genes | column -t
+
+.
+
+
+    target_id             length   eff_length  est_counts  tpm
+    TRINITY_DN2774_c0_g1  2926.00  2796.42     31.00       6.15
+    TRINITY_DN5482_c0_g1  3064.00  2934.42     344.00      64.99
+    TRINITY_DN6803_c0_g1  1439.00  1309.42     1379.00     583.85
+    TRINITY_DN386_c0_g2   4279.00  4149.42     3.23        0.43
+    TRINITY_DN23_c0_g2    632.00   502.53      9.99        11.02
+    TRINITY_DN5348_c0_g1  2091.00  1961.42     264.00      74.62
+    TRINITY_DN5222_c0_g1  2416.00  2286.42     148.00      35.89
+    TRINITY_DN4680_c0_g1  1420.00  1290.42     167.00      71.75
+    TRINITY_DN2900_c0_g1  283.00   155.12      1.00        3.57
+
+### Run kallisto on each of the remaining pairs of samples.
 
 Running this on all the samples can be montonous, and with many more samples, advanced users would generally write a short script to fully automate this process.  We won't be scripting here, but instead just directly execute abundance estimation just as we did above but on the other five pairs of fastq files.  We'll examine the outputs of each in turn, as a sanity check and also just for fun.
 
-Process fastq wt37_rep2:
+Abundance estimates for wt37_rep2:
 
       %  $TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq \
              --left wt37_rep2_1.fastq  \
              --right wt37_rep2_2.fastq  \
              --transcripts Trinity.fasta  \
              --output_prefix wt37_rep2 \
-             --est_method RSEM  --aln_method bowtie \
+             --est_method kallisto \
              --trinity_mode  \
-             --output_dir wt37_rep2_rsem 
+             --output_dir wt37_rep2_kallisto
        
 
 
-Process fastq wt37_rep3:
+Abundance estimates for wt37_rep3:
 
      %  $TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq \
              --left wt37_rep3_1.fastq  \
              --right wt37_rep3_2.fastq  \
              --transcripts Trinity.fasta  \
              --output_prefix wt37_rep3 \
-             --est_method RSEM  --aln_method bowtie \
+             --est_method kallisto \
              --trinity_mode  \
-             --output_dir wt37_rep3_rsem 
+             --output_dir wt37_rep3_kallisto 
+
+Now we're done with processing the wt37 biological replicates, and we'll proceed to now run abundance estimations for the **GSNO** samples.
+
+Abundance estimates for GSNO_rep1:
+
+    %  $TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq \
+             --left GSNO_rep1_1.fastq  \
+             --right GSNO_rep1_2.fastq  \
+             --transcripts Trinity.fasta  \
+             --output_prefix GSNO_rep1 \
+             --est_method kallisto \
+             --trinity_mode  \
+             --output_dir GSNO_rep1_kallisto 
 
 
-Process fastq pair 3:
+Abundance estimates for GSNO_rep2:
 
-     % $TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq \
-        --left data/GSNO_SRR1582647_1.fastq \
-        --right data/GSNO_SRR1582647_2.fastq \
-        --transcripts trinity_out_dir/Trinity.fasta  \
-        --output_prefix GSNO_SRR1582647 \
-        --est_method RSEM --aln_method bowtie --trinity_mode \
-        --prep_reference \
-        --output_dir GSNO_SRR1582647.RSEM
-
-Now we're done with processing the GSNO-treated biological replicates, and we'll proceed to now run abundance estimations for the WT samples.
-
-Process fastq pair 4:
-
-     % $TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq \
-         --left data/wt_SRR1582649_1.fastq \
-         --right data/wt_SRR1582649_2.fastq \
-         --transcripts trinity_out_dir/Trinity.fasta \
-         --output_prefix wt_SRR1582649 \
-         --est_method RSEM  --aln_method bowtie --trinity_mode \
-         --prep_reference --coordsort_bam  \
-         --output_dir wt_SRR1582649.RSEM
+    %  $TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq \
+             --left GSNO_rep2_1.fastq  \
+             --right GSNO_rep2_2.fastq  \
+             --transcripts Trinity.fasta  \
+             --output_prefix GSNO_rep2 \
+             --est_method kallisto \
+             --trinity_mode  \
+             --output_dir GSNO_rep2_kallisto 
 
 
-Process fastq pair 5:
+Abundance estimates for GSNO_rep3:
 
-    % $TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq \
-         --left data/wt_SRR1582651_1.fastq \
-         --right data/wt_SRR1582651_2.fastq  \
-         --transcripts trinity_out_dir/Trinity.fasta \
-         --output_prefix wt_SRR1582651 \
-         --est_method RSEM  --aln_method bowtie --trinity_mode \
-         --prep_reference --coordsort_bam  \
-         --output_dir wt_SRR1582651.RSEM
-
-
-Process fastq pair 6 (last one!!):
-
-    % $TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq \
-         --left data/wt_SRR1582650_1.fastq \
-         --right data/wt_SRR1582650_2.fastq \
-         --transcripts trinity_out_dir/Trinity.fasta \
-         --output_prefix wt_SRR1582650\
-         --est_method RSEM  --aln_method bowtie --trinity_mode \
-         --prep_reference --coordsort_bam  \
-         --output_dir wt_SRR1582650.RSEM
+    %  $TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq \
+             --left GSNO_rep3_1.fastq  \
+             --right GSNO_rep3_2.fastq  \
+             --transcripts Trinity.fasta  \
+             --output_prefix GSNO_rep3 \
+             --est_method kallisto \
+             --trinity_mode  \
+             --output_dir GSNO_rep3_kallisto 
 
 
-Now, given the expression estimates for each of the transcripts in each of the samples, we're going to pull together all values into matrices containing transcript IDs in the rows, and sample names in the columns.  We'll make two matrices, one containing the estimated counts, and another containing the TPM expression values that are cross-sample normalized using the TMM method.  This is all done for you by the following script in Trinity, indicating the method we used for expresssion estimation and providing the list of individual sample abundance estimate files:
+And now let's tackle abundance estimation for each of the **ph8** sample replicates.
+
+Abundance estimates for ph8_rep1:
+
+    %  $TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq \
+             --left ph8_rep1_1.fastq  \
+             --right ph8_rep1_2.fastq  \
+             --transcripts Trinity.fasta  \
+             --output_prefix ph8_rep1 \
+             --est_method kallisto \
+             --trinity_mode  \
+             --output_dir ph8_rep1_kallisto
+
+
+Abundance estimates for ph8_rep2:
+
+    %  $TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq \
+             --left ph8_rep2_1.fastq  \
+             --right ph8_rep2_2.fastq  \
+             --transcripts Trinity.fasta  \
+             --output_prefix ph8_rep2 \
+             --est_method kallisto \
+             --trinity_mode  \
+             --output_dir ph8_rep2_kallisto
+
+Abundance estimates for ph8_rep3:
+
+    %  $TRINITY_HOME/util/align_and_estimate_abundance.pl --seqType fq \
+             --left ph8_rep3_1.fastq  \
+             --right ph8_rep3_2.fastq  \
+             --transcripts Trinity.fasta  \
+             --output_prefix ph8_rep3 \
+             --est_method kallisto \
+             --trinity_mode  \
+             --output_dir ph8_rep3_kallisto
+
+
+Now, given the expression estimates for each of the transcripts in each of the samples, we're going to pull together all values into matrices containing transcript IDs in the rows, and sample names in the columns.  We'll make two matrices, one containing the estimated counts, and another containing the TPM expression values that are cross-sample normalized using the TMM method.  This is all done for you by the following script in Trinity, indicating the method we used for expression estimation and providing the list of individual sample abundance estimate files:
 
     % $TRINITY_HOME/util/abundance_estimates_to_matrix.pl --est_method RSEM \
           --out_prefix Trinity_trans \
