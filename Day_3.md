@@ -83,7 +83,7 @@ You should be viewing a multi-page pdf report file, where the views are in the f
 
     Counts of reads mapping to transcripts.
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshopJan2016/images/sum_replicate_frag_counts.png" width=450 />  
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/sum_replicate_frag_counts.png" width=450 />  
 
 <replicate_pairwise_scatter_plots.png>
 
