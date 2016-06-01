@@ -6,49 +6,53 @@ Having biological replicates for each of your samples is crucial for accurate de
 
 Create a samples.txt file containing the contents below (tab-delimited), indicating the name of the condition followed by the name of the biological replicate.   The replicate names must match up with the column headings of your counts matrix:
 
-    %  head -n1 Trinity_trans.counts.matrix
+    %  head -n1 Trinity_trans.counts.matrix | tee samples.txt
 
 .
 
-   wt37_rep1_kallisto	wt37_rep2_kallisto	wt37_rep3_kallisto	GSNO_rep1_kallisto	GSNO_rep2_kallisto	GSNO_rep3_kallisto	ph8_rep1_kallisto	ph8_rep2_kallisto	ph8_rep3_kallisto
+    wt37_rep1_kallisto	wt37_rep2_kallisto	wt37_rep3_kallisto	GSNO_rep1_kallisto	GSNO_rep2_kallisto	GSNO_rep3_kallisto	ph8_rep1_kallisto	ph8_rep2_kallisto	ph8_rep3_kallisto
 
+Now edit file 'samples.txt' to contain the tab-delimited 2-column format:   
 
+    sample_name    unique_replicate_name
 
-
-Verify the contents of the file using 'cat':
-
-
-**Use your favorite unix text editor (eg. emacs, vim, pico, or nano) to create the file 'samples.txt' containing the tab-delimited content
-s below**.  Then verify the contents like so: 
+and it should look like so:
 
     % cat samples.txt
 
 .
 
-    GSNO        GSNO_SRR1582648
-    GSNO        GSNO_SRR1582647 
-    GSNO        GSNO_SRR1582646
-    WT  wt_SRR1582651
-    WT  wt_SRR1582649
-    WT  wt_SRR1582650
+    wt37	wt37_rep1_kallisto
+    wt37	wt37_rep2_kallisto
+    wt37	wt37_rep3_kallisto
+    GSNO	GSNO_rep1_kallisto
+    GSNO	GSNO_rep2_kallisto
+    GSNO	GSNO_rep3_kallisto
+    ph8	ph8_rep1_kallisto
+    ph8	ph8_rep2_kallisto
+    ph8	ph8_rep3_kallisto
 
-Here's a trick to verify that you really have tab characters as delimiters:
+
+Another thing to validate would be to ensure that there are physical tab characters that delimit the columns. You can do this using 'cat -te filename' like so:
 
     % cat -te samples.txt
 
 .
 
-    GSNO^IGSNO_SRR1582647$
-    GSNO^IGSNO_SRR1582646$
-    GSNO^IGSNO_SRR1582648$
-    WT^Iwt_SRR1582649$
-    WT^Iwt_SRR1582650$
-    WT^Iwt_SRR1582651$
+    wt37^Iwt37_rep1_kallisto$
+    wt37^Iwt37_rep2_kallisto$
+    wt37^Iwt37_rep3_kallisto$
+    GSNO^IGSNO_rep1_kallisto$
+    GSNO^IGSNO_rep2_kallisto$
+    GSNO^IGSNO_rep3_kallisto$
+    ph8^Iph8_rep1_kallisto$
+    ph8^Iph8_rep2_kallisto$
+    ph8^Iph8_rep3_kallisto$
 
-There, you should find '^I' at the position of a tab character, and you'll find '$' at the position of a return character.  This is invaluable for verifying contents of text files when the formatting has to be very precise.  If your view doesn't look exactly as above, then you'll need to re-edit your file and be sure to replace any space characters you see with single tab characters, then re-examine it using the 'cat -te' approach.
+Here, you should see '^I' at positions of tab characters, and '$' at newline characters.  This is invaluable for verifying contents of text files when the formatting has to be very precise.  If your view doesn't look exactly as above, then you'll need to re-edit your file and be sure to replace any space characters you see with single tab characters, then re-examine it using the 'cat -te' approach.
 
 
-The condition name (left column) can be named more or less arbitrarily but should reflect your experimental condition. Importantly, the replicate names (right column) need to match up exactly with the column headers of your RNA-Seq counts matrix.
+The condition name (left column) can be named more or less arbitrarily but should reflect your experimental condition. Importantly, again, the replicate names (right column) need to match up exactly with the column headers of your RNA-Seq counts matrix.
 
 
 ## Unsupervised Data Exploration
