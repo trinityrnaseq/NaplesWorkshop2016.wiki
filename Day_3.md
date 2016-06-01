@@ -230,8 +230,9 @@ Using PtR, we can revise the heatmap view, adjusting the scaling to further brig
 
     % $TRINITY_HOME/Analysis/DifferentialExpression/PtR  \
          -m diffExpr.P1e-3_C2.matrix.log2.centered.dat \
+         -s ../samples.txt \
          --gene_dist euclidean --sample_dist euclidean \
-          --heatmap --heatmap_scale_limits "-5,5"
+          --heatmap --heatmap_scale_limits "-4,4"
 
 Examine which files were just generated via 'ls -ltr' and view the most recently generated heatmap pdf file:
 
@@ -241,29 +242,35 @@ Examine which files were just generated via 'ls -ltr' and view the most recently
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/DE_edgeR_trans_heatmap_brightened.png" width=450 />
 
 
+Later (tomorrow) we'll explore how we can identify the transcripts that cluster according to different expression profiles across these samples, and what biological functions they represent.
+
+
 # Functional annotation of transcripts and identified coding regions using Trinotate and TransDecoder
 
 
 Now we have a bunch of transcript sequences and have identified some subset of them that appear to be biologically interesting in that they're 
-differentially expressed between our two conditions - but we don't really know what they are or what biological functions they might represent.
-  We can explore their potential functions by functionally annotating them using our Trinotate software and analysis protocol.  To learn more a
-bout Trinotate, you can visit the [Trinotate website](http://trinotate.github.io/).
+differentially expressed between our two conditions - but we don't really know what they are or what biological functions they might represent.  We can explore their potential functions by functionally annotating them using our Trinotate software and analysis protocol.  To learn more about Trinotate, you can visit the [Trinotate website](http://trinotate.github.io/).
 
-Again, let's make sure that we're back in our primary working directory called 'KrumlovTrinityWorkshopJan2016':
+Let's make sure that we're back in our 'workspace' directory:
 
+    % cd ~/workspace
     % pwd
 
 .
 
-    /home/genomics/workshop_data/transcriptomics/KrumlovTrinityWorkshopJan2016
+    /home/{your_username}/workspace
 
-If you're not in the above directory, then relocate yourself to it.
+
 
 Now, create a Trinotate/ directory and relocate to it. We'll use this as our Trinotate computation workspace.
 
     % mkdir Trinotate
 
     % cd Trinotate
+
+Make a shortcut to your Trinity.fasta file in this Trinotate directory, for sake of convenience:
+
+    %  ln -s ../Trinotate.fasta
 
 ## Bioinformatics analyses to gather evidence for potential biological functions
 
@@ -276,11 +283,13 @@ Below, we're going to run a number of different tools to capture information abo
 
 Running TransDecoder is a two-step process.  First run the TransDecoder step that identifies all long ORFs.
 
-    % $TRANSDECODER_HOME/TransDecoder.LongOrfs -t ../trinity_out_dir/Trinity.fasta
+    % /usr/local/src/TransDecoder/TransDecoder.LongOrfs -t Trinity.fasta -m 800
+
+>Note, we're setting '-m 800' here only to focus workshop activities on a small set of longest orfs that encode at least 800 amino acids in length.  If you were to run this on your own personal data, you would leave the default setting and not specify -m.
 
 Now, run the step that predicts which ORFs are likely to be coding.
 
-    % $TRANSDECODER_HOME/TransDecoder.Predict -t ../trinity_out_dir/Trinity.fasta 
+    % /usr/local/src/TransDecoder/TransDecoder.Predict -t Trinity.fasta 
 
 You'll now find a number of output files containing 'transdecoder' in their name:
 
@@ -303,31 +312,42 @@ Go ahead and take a look at this file:
 
 .
 
-    >TRINITY_DN102_c0_g1_i1|m.9 TRINITY_DN102_c0_g1_i1|g.9  ORF TRINITY_DN102_c0_g1_i1|g.9 \
-        TRINITY_DN102_c0_g1_i1|m.9 type:complete len:185 (+) TRINITY_DN102_c0_g1_i1:23-577(+)
-    MARYGATSTNPAKSASARGSYLRVSFKNTRETAQAINGWELTKAQKYLDQVLEHQRAIPF
-    RRYNSSIGRTAQGKEFGVTKARWPAKSVKFIQGLLQNAAANAEAKGLDATKLYVSHIQVN
-    HAPKQRRRTYRAHGRINKYESSPSHIELVVTEKEEAVAKAAEKKLVRLSSRQRGRIASQK
-    RITA*
-    >TRINITY_DN106_c0_g1_i1|m.3 TRINITY_DN106_c0_g1_i1|g.3  ORF TRINITY_DN106_c0_g1_i1|g.3 \
-        TRINITY_DN106_c0_g1_i1|m.3 type:5prime_partial len:149 (-) TRINITY_DN106_c0_g1_i1:38-484(-)
-    TNDTNESNTRTMSGNGAQGTKFRISLGLPTGAIMNCADNSGARNLYIMAVKGSGSRLNRL
-    PAASLGDMVMATVKKGKPELRKKVMPAIVVRQSKAWRRKDGVYLYFEDNAGVIANPKGEM
-    KGSAITGPVGKECADLWPRVASNSGVVV*
-    >TRINITY_DN109_c0_g1_i1|m.14 TRINITY_DN109_c0_g1_i1|g.14  ORF TRINITY_DN109_c0_g1_i1|g.14 \
-        TRINITY_DN109_c0_g1_i1|m.14 type:internal len:102 (+) TRINITY_DN109_c0_g1_i1:2-304(+)
-    AKVTDLRDAMFAGEHINFTEDRAVYHVALRNRANKPMKVDGVDVAPEVDAVLQHMKEFSE
-    QVRSGEWKGYTGKKITDVVNIGIGGSDLGPVMVTEALKHYA
-    >TRINITY_DN113_c0_g1_i1|m.16 TRINITY_DN113_c0_g1_i1|g.16  ORF TRINITY_DN113_c0_g1_i1|g.16 \
-        TRINITY_DN113_c0_g1_i1|m.16 type:3prime_partial len:123 (-) TRINITY_DN113_c0_g1_i1:2-367(-)
-    MSDSVTIRTRKVITNPLLARKQFVVDVLHPNRANVSKDELREKLAEAYKAEKDAVSVFGF
-    RTQFGGGKSTGFGLVYNSVADAKKFEPTYRLVRYGLAEKVEKASRQQRKQKKNRDKKIFG
-    TG
+    >TRINITY_DN1001_c0_g1::TRINITY_DN1001_c0_g1_i1::g.297::m.297 TRINITY_DN1001_c0_g1::TRINITY_DN1001_c0_g1_i1::g.297  ORF type:complete len:912 (+) TRINITY_DN1001_c0_g1_i1:93-2828(+)
+    MKSDFKFSNLLGTVYRQGNVQFSHDGNMLLSPVGNRISVFDLVNNKSFTFAYEHRKNIAT
+    FDVNKQGTLLLSVDTDGRAILVNFKTRNVLHHFNFKDKCYSVKFSPDGRYFALAVGRFLQ
+    IWKTPDVSQDRQFAPFVRYRVHAGHFQDITSFTWSHDSRFLLTTSKDLTSRVWSINSEDK
+    ELVATTLAGHRDYVLGAYFNSTQEKIYTISKDGAVFTWEYISKAQKEGLDEEDLEDEDLS
+    KLSWRITKKNFFYANQAKVKCCTFHINSNLLIVGFSNGEFRLYEMPEFVMVQQLSMGQNP
+    VNTVSVNNSGEWLAFGSSKLGQLLVYEWQSESYILKQQGHFDATNSLTYSPDGSRVVTAA
+    EDGKIKVWDVASGFCLATFEEHTSAVTAVQFAKKGQVLFSASLDGTVRAWDLIRYRNFRV
+    FTATERVQFTCLAVEPSGEVVSAGSTDSFDVFVWSVQTGQLLDTLSGHEGPVSCLAFSME
+    NAVLASASWDKTIRIWSIFGRSQQVEPLEVFADILAITITPDGKHVAVSTLKGQLTIFDI
+    ASGKQIGNIDCRKDIISGRFLQDRFTSKNSERSKYFTTINYSFDGKSIIAGGNNNSICLY
+    DVPNEVLLKRFIVSRNMNLNGTLEFLNSSRMTEAGSLDLIDSSGEYSDLEDRIDGSLPGS
+    HRGGDMSTRSSRPEIRVTSVQFSPTANAFAAASTEGLLIYSIDETLIFDPFDLDIDITPQ
+    ATLEVLAEKDYLTALVMAFRLNEEYLINKVYENVPVTQINSVCNQLPVVYVSRLLTFIGN
+    FATTSQHIEFNLLWLKALLIAHGSFMKQHEHMFSSATRAVRRFIGRIAEDVTFLSATNKY
+    AYRFLTSTSGKGADSSEEEIQNISDSSSSDEDDVVMQSDDDEDGEWIGFQEKKQQLALSE
+    DDSESEDELLQ*
+    >TRINITY_DN1005_c0_g1::TRINITY_DN1005_c0_g1_i1::g.298::m.298 TRINITY_DN1005_c0_g1::TRINITY_DN1005_c0_g1_i1::g.298  ORF type:complete len:814 (+) TRINITY_DN1005_c0_g1_i1:165-2606(+)
+    MVANSMNLADILKDEVSLERVKELKDQLLKEKSTIDYQLSKESNKNYEAVQESIKLLNIS
+    QKDVIEVKDQLSKVKTLSDESKSSISRYDIIFDATRMYEKVDMTSEIYDKIVAFSDTVEQ
+    VNRMLDTELAQDGLETGCPYLIQIHYLLTTIRNFQDQMTIMANVSTDDVQRTCQKLFSKV
+    SGLVDKFDQLLESLIYDIVEMIRAENYSLVVRLFKIIDFEEREDLRIEAIRNIIKKKEIE
+    AEKSTFKKLPSSKNIGRLELESNSKALEYPTDQGLYQEIINGTITTRVQSRGYKNLLYNK
+    IKQSIQEMFIEVRKEYDGDKKFDVLNNLDWVFNELLVVKDYVSKYSPPYWNIFDKYYQFY
+    YDELHILINELVDAEPETIIILDIIDFDKTFQNTLVKDFGFKRKETKTVIGDTQKETLFK
+    DYLNLIVIKMTEWLGNLQKTEFKTFKDRSIPPQSDAENLLLLEGTKTCFQMFSQQVEVAA
+    GSSQAKILVGVIEKFSELIENRLSNWISVVDEEVRRLMKYNELYDLDPNAIAPENEVPGG
+    LLEYVIALANDQMRAADYAMAIGSKYGAMVTKAYEKEIQTNIDNILDRFADVSQVCISAL
+    LTIIFDDLKKPYSEIFSKTWYKGSQAQQISDTISEYLEDIKVLMNPVLYGLFMERLIENT
+    ILGYIGALKYEHSIKNKNNKFLESVKRDFEIFYKLFATYIGSSDETIEIVKEKFEVMDYF
+    MDLCCEPIDSVMGIWDNFLQRYPDVPVVILEFVLKSRKDIDRSRRKKLVQRAIDLSLRPE
+    HLAFISSEEYEPSYLSNFTIKSAKKSEDVGDDY*
+    ...
 
->Type 'q' to exit the 'less' viewer.
 
-
-There are a few items to take notice of in the above peptide file. The header lines includes the protein identifier composed of the original transcripts along with '|m.(number)'.  The 'type' attribute indicates whether the protein is 'complete', containing a start and a stop codon; '5prime_partial', meaning it's missing a start codon and presumably part of the N-terminus; '3prime_partial', meaning it's missing the stop codon and presumably part of the C-terminus; or 'internal', meaning it's both 5prime-partial and 3prime-partial. You'll also see an indicator (+) or (-) to indicate which strand the coding region is found on, along with the coordinates of the ORF in that transcript sequence.
+There are a few items to take notice of in the above peptide file. The header lines includes the protein identifier composed of the original transcripts along with 'm.(number)'.  The 'type' attribute indicates whether the protein is 'complete', containing a start and a stop codon; '5prime_partial', meaning it's missing a start codon and presumably part of the N-terminus; '3prime_partial', meaning it's missing the stop codon and presumably part of the C-terminus; or 'internal', meaning it's both 5prime-partial and 3prime-partial. You'll also see an indicator (+) or (-) to indicate which strand the coding region is found on, along with the coordinates of the ORF in that transcript sequence.
 
 This .pep file will be used for various sequence homology and other bioinformatics analyses below.
 
@@ -336,27 +356,28 @@ This .pep file will be used for various sequence homology and other bioinformati
 
 Earlier, we ran blastx against our mini SWISSPROT datbase to identify likely full-length transcripts.  Let's run blastx again to capture likely homolog information, and we'll lower our E-value threshold to 1e-5 to be less stringent than earlier.
 
-    % blastx -db ../data/mini_sprot.pep \
-             -query ../trinity_out_dir/Trinity.fasta -num_threads 2 \
+    % blastx -db /usr/local/data/mini_dbs/sprot.mini.pep \
+             -query Trinity.fasta -num_threads 2 \
              -max_target_seqs 1 -outfmt 6 -evalue 1e-5 \
               > swissprot.blastx.outfmt6
 
+>Note, blastx might take ~10 minutes to complete for this assembly.
 
 Now, let's look for sequence homologies by just searching our predicted protein sequences rather than using the entire transcript as a target:
 
 
     % blastp -query Trinity.fasta.transdecoder.pep \
-             -db ../data/mini_sprot.pep -num_threads 2 \
+             -db /usr/local/data/mini_dbs/sprot.mini.pep -num_threads 2 \
              -max_target_seqs 1 -outfmt 6 -evalue 1e-5 \
               > swissprot.blastp.outfmt6
 
 Using our predicted protein sequences, let's also run a HMMER search against the Pfam database, and identify conserved domains that might be indicative or suggestive of function:
 
     % hmmscan --cpu 2 --domtblout TrinotatePFAM.out \
-              ../../trinnotate_databases/Pfam-A.hmm \
-              Trinity.fasta.transdecoder.pep
+              /usr/local/data/Pfam-A.hmm \
+              Trinity.fasta.transdecoder.pep > pfam.log
 
->Note, hmmscan might take a few minutes to run.
+>Note, hmmscan might also take about 5 to 10 minutes to complete.
 
 ### Computational prediction of sequence features
 
@@ -364,19 +385,19 @@ The signalP and tmhmm software tools are very useful for predicting signal pepti
 
 To predict signal peptides, run signalP like so:
 
-    % signalp -f short -n signalp.out Trinity.fasta.transdecoder.pep
+    % signalp -f short -n signalp.out Trinity.fasta.transdecoder.pep > sigP.log
 
 Take a look at the output file:
 
     %  less signalp.out
 
 .
-   ##gff-version 2
+ 
+    ##gff-version 2
     ##sequence-name source  feature start   end     score   N/A ?
     ## -----------------------------------------------------------
-    TRINITY_DN19_c0_g1_i1|m.141     SignalP-4.0     SIGNAL  1       18      0.553   .       .       YES
-    TRINITY_DN33_c0_g1_i1|m.174     SignalP-4.0     SIGNAL  1       19      0.631   .       .       YES
-    ....
+    TRINITY_DN31_c0_g1::TRINITY_DN31_c0_g1_i1::g.552::m.552 SignalP-4.1     SIGNAL  1       17      0.713   .       .       YES
+    TRINITY_DN339_c0_g1::TRINITY_DN339_c0_g1_i1::g.63::m.63 SignalP-4.1     SIGNAL  1       19      0.874   .       .       YES
 
 >How many of your proteins are predicted to encode signal peptides?
 
@@ -409,31 +430,38 @@ As a sanity check, be sure you're currently located in your 'Trinotate/' working
     % pwd
 .
 
-    /home/genomics/workshop_data/transcriptomics/KrumlovTrinityWorkshopJan2016/Trinotate
-Load your Trinotate.sqlite database with your Trinity transcripts and predicted protein sequences:
+    /home/{user_name}/workspace/Trinotate
+
+Trinotate stores data into an SQLite relational database. A 'boilerplate' database is available that comes preloaded with functional data from swissprot, pfam, and other data sources.  
+
+Copy the boilerplate database over to your Trinotate/ area:
+
+    %  cp /usr/local/src/Trinotate/sample_data/Trinotate.boilerplate.sqlite Trinotate.sqlite
+
+Next, load your Trinotate.sqlite database with your Trinity transcripts and predicted protein sequences:
     
-    %  $TRINOTATE_HOME/Trinotate ../Trinotate.sqlite init \
-         --gene_trans_map ../trinity_out_dir/Trinity.fasta.gene_trans_map \
-         --transcript_fasta ../trinity_out_dir/Trinity.fasta \
-         --transdecoder_pep Trinity.fasta.transdecoder.pep
+    %  /usr/local/src/Trinotate/Trinotate Trinotate.sqlite init \
+       --gene_trans_map ../Trinity.fasta.gene_trans_map \
+       --transcript_fasta ../Trinity.fasta \
+       --transdecoder_pep Trinity.fasta.transdecoder.pep
 
 Load in the various outputs generated earlier:
 
-    %  $TRINOTATE_HOME/Trinotate ../Trinotate.sqlite \
+    %  /usr/local/src/Trinotate/Trinotate Trinotate.sqlite \
            LOAD_swissprot_blastx swissprot.blastx.outfmt6
 
-    %  $TRINOTATE_HOME/Trinotate ../Trinotate.sqlite \
+    %  /usr/local/src/Trinotate/Trinotate Trinotate.sqlite \
            LOAD_swissprot_blastp swissprot.blastp.outfmt6
 
-    %  $TRINOTATE_HOME/Trinotate ../Trinotate.sqlite LOAD_pfam TrinotatePFAM.out
+    %  /usr/local/src/Trinotate/Trinotate Trinotate.sqlite LOAD_pfam TrinotatePFAM.out
 
-    %  $TRINOTATE_HOME/Trinotate ../Trinotate.sqlite LOAD_tmhmm tmhmm.out
+    %  /usr/local/src/Trinotate/Trinotate Trinotate.sqlite LOAD_tmhmm tmhmm.out
 
-    %  $TRINOTATE_HOME/Trinotate ../Trinotate.sqlite LOAD_signalp signalp.out
+    %  /usr/local/src/Trinotate/Trinotate Trinotate.sqlite LOAD_signalp signalp.out
 
 ### Generate the Trinotate Annotation Report
 
-    % $TRINOTATE_HOME/Trinotate ../Trinotate.sqlite report > Trinotate.xls
+    % /usr/local/src/Trinotate/Trinotate Trinotate.sqlite report > Trinotate.xls
 
 View the report
 
@@ -441,13 +469,15 @@ View the report
 
 .
 
-    #gene_id        transcript_id   sprot_Top_BLASTX_hit    TrEMBL_Top_BLASTX_hit   RNAMMER prot_id prot_coords     sprot_Top_BLASTP_hit    TrEMBL_Top_BLASTP_hit   Pfam    SignalP TmHMM   eggnog  gene_ontology_blast     gene_ontology_pfam      transcript      peptide
-    TRINITY_DN144_c0_g1     TRINITY_DN144_c0_g1_i1  PUT4_YEAST^PUT4_YEAST^Q:1-198,H:425-490^74.24%ID^E:4e-29^RecName: Full=Proline-specific permease;^Eukaryota; Fungi; Dikarya; Ascomycota; Saccharomycotina; Saccharomycetes; Saccharomycetales; Saccharomycetaceae; Saccharomyces        .       .       .       .
-       .       .       .       .       .       COG0833^permease        GO:0016021^cellular_component^integral component of membrane`GO:0005886^cellular_component^plasma membrane`GO:0015193^molecular_function^L-proline transmembrane transporter activity`GO:0015175^molecular_function^neutral amino acid transmembrane transporter activity`GO:0015812^biological_process^gamma-aminobutyric acid transport`GO:0015804^biological_process^neutral amino acid transport`GO:0035524^biological_process^proline transmembrane transport`GO:0015824^biological_process^proline transport      .       .       .
-    TRINITY_DN179_c0_g1     TRINITY_DN179_c0_g1_i1  ASNS1_YEAST^ASNS1_YEAST^Q:1-168,H:158-213^82.14%ID^E:5e-30^RecName: Full=Asparagine synthetase [glutamine-hydrolyzing] 1;^Eukaryota; Fungi; Dikarya; Ascomycota; Saccharomycotina; Saccharomycetes; Saccharomycetales; Saccharomycetaceae; Saccharomyces        .
-       .       .       .       .       .       .       .       .       COG0367^asparagine synthetase   GO:0004066^molecular_function^asparagine synthase (glutamine-hydrolyzing) activity`GO:0005524^molecular_function^ATP binding`GO:0006529^biological_process^asparagine biosynthetic process`GO:0006541^biological_process^glutamine metabolic process`GO:0070981^biological_process^L-asparagine biosynthetic process    .       .       .
-    TRINITY_DN159_c0_g1     TRINITY_DN159_c0_g1_i1  ENO2_CANGA^ENO2_CANGA^Q:2-523,H:128-301^100%ID^E:4e-126^RecName: Full=Enolase 2;^Eukaryota; Fungi; Dikarya; Ascomycota; Saccharomycotina; Saccharomycetes; Saccharomycetales; Saccharomycetaceae; Nakaseomyces; Nakaseomyces/Candida clade      .       .       TRINITY_DN159_c0_g1_i1|m.1      2-523[+]        ENO2_CANGA^ENO2_CANGA^Q:1-174,H:128-301^100%ID^E:3e-126^RecName: Full=Enolase 2;^Eukaryota; Fungi; Dikarya; Ascomycota; Saccharomycotina; Saccharomycetes; Saccharomycetales; Saccharomycetaceae; Nakaseomyces; Nakaseomyces/Candida clade      .       PF00113.17^Enolase_C^Enolase, C-terminal TIM barrel domain^18-174^E:9.2e-79     .       .       .       GO:0005829^cellular_component^cytosol`GO:0000015^cellular_component^phosphopyruvate hydratase complex`GO:0000287^molecular_function^magnesium ion binding`GO:0004634^molecular_function^phosphopyruvate hydratase activity`GO:0006096^biological_process^glycolytic process     GO:0000287^molecular_function^magnesium ion binding`GO:0004634^molecular_function^phosphopyruvate hydratase activity`GO:0006096^biological_process^glycolytic process`GO:0000015^cellular_component^phosphopyruvate hydratase complex   .       .
-    ...
+    #gene_id        transcript_id   sprot_Top_BLASTX_hit    RNAMMER prot_id prot_coords     sprot_Top_BLASTP_hit    Pfam    SignalP TmHMM   eggnog  Kegg    gene_ontology_blast     gene_ontology_pfam      transcript      peptide
+    TRINITY_DN144_c0_g1     TRINITY_DN144_c0_g1_i1  MYO2_YEAST^MYO2_YEAST^Q:4762-107,H:1-1561^76.835%ID^E:0^RecName: Full=Myosin-2;^Eukaryota; Fungi; Dikarya; Ascomycota; Saccharomycotina; Saccharomycetes; Saccharomycetales; Saccharomycetaceae; Saccharomyces  .       TRINITY_DN144_c0_g1::TRINITY_DN144_c0_g1_i1::g.1::m.1   62-4831[-]      MYO2_YEAST^MYO2_YEAST^Q:24-1583,H:1-1569^77.016%ID^E:0^RecName: Full=Myosin-2;^Eukaryota; Fungi; Dikarya; Ascomycota; Saccharomycotina; Saccharomycetes; Saccharomycetales; Saccharomycetaceae; Saccharomyces   PF02736.16^Myosin_N^Myosin N-terminal SH3-like domain^29-69^E:0.00035`PF00063.18^Myosin_head^Myosin head (motor domain)^95-791^E:2.5e-283`PF01843.16^DIL^DIL domain^1399-1498^E:7e-26   .       .       .       KEGG:sce:YOR326W`KO:K10357      GO:0032432^cellular_component^actin filament bundle`GO:0005935^cellular_component^cellular bud neck`GO:0005934^cellular_component^cellular bud tip`GO:0031941^cellular_component^filamentous actin`GO:0000131^cellular_component^incipient cellular bud site`GO:0043332^cellular_component^mating projection tip`GO:0071563^cellular_component^Myo2p-Vac17p-Vac8p transport complex`GO:0016459^cellular_component^myosin complex`GO:0030133^cellular_component^transport vesicle`GO:0031982^cellular_component^vesicle`GO:0051015^molecular_function^actin filament binding`GO:0005524^molecular_function^ATP binding`GO:0005516^molecular_function^calmodulin binding`GO:0000146^molecular_function^microfilament motor activity`GO:0007118^biological_process^budding cell apical bud growth`GO:0000132^biological_process^establishment of mitotic spindle orientation`GO:0048313^biological_process^Golgi inheritance`GO:0007107^biological_process^membrane addition at site of cytokinesis`GO:0000001^biological_process^mitochondrion inheritance`GO:0045033^biological_process^peroxisome inheritance`GO:0015031^biological_process^protein transport`GO:0009826^biological_process^unidimensional cell growth`GO:0000011^biological_process^vacuole inheritance`GO:0030050^biological_process^vesicle transport along actin filament`GO:0016192^biological_process^vesicle-mediated transport  GO:0003774^molecular_function^motor activity`GO:0005524^molecular_function^ATP binding`GO:0016459^cellular_component^myosin complex     .       .
+    TRINITY_DN144_c0_g2     TRINITY_DN144_c0_g2_i1  MYO2_YEAST^MYO2_YEAST^Q:2218-107,H:850-1561^69.638%ID^E:0^RecName: Full=Myosin-2;^Eukaryota; Fungi; Dikarya; Ascomycota; Saccharomycotina; Saccharomycetes; Saccharomycetales; Saccharomycetaceae; Saccharomyces        .       .       .       .       .       .       .       .    KEGG:sce:YOR326W`KO:K10357      GO:0032432^cellular_component^actin filament bundle`GO:0005935^cellular_component^cellular bud neck`GO:0005934^cellular_component^cellular bud tip`GO:0031941^cellular_component^filamentous actin`GO:0000131^cellular_component^incipient cellular bud site`GO:0043332^cellular_component^mating projection tip`GO:0071563^cellular_component^Myo2p-Vac17p-Vac8p transport complex`GO:0016459^cellular_component^myosin complex`GO:0030133^cellular_component^transport vesicle`GO:0031982^cellular_component^vesicle`GO:0051015^molecular_function^actin filament binding`GO:0005524^molecular_function^ATP binding`GO:0005516^molecular_function^calmodulin binding`GO:0000146^molecular_function^microfilament motor activity`GO:0007118^biological_process^budding cell apical bud growth`GO:0000132^biological_process^establishment of mitotic spindle orientation`GO:0048313^biological_process^Golgi inheritance`GO:0007107^biological_process^membrane addition at site of cytokinesis`GO:0000001^biological_process^mitochondrion inheritance`GO:0045033^biological_process^peroxisome inheritance`GO:0015031^biological_process^protein transport`GO:0009826^biological_process^unidimensional cell growth`GO:0000011^biological_process^vacuole inheritance`GO:0030050^biological_process^vesicle transport along actin filament`GO:0016192^biological_process^vesicle-mediated transport  .       .       .
+    TRINITY_DN179_c0_g1     TRINITY_DN179_c0_g1_i1  SNF6_YEAST^SNF6_YEAST^Q:352-843,H:79-229^32.927%ID^E:4.87e-16^RecName: Full=Transcription regulatory protein SNF6;^Eukaryota; Fungi; Dikarya; Ascomycota; Saccharomycotina; Saccharomycetes; Saccharomycetales; Saccharomycetaceae; Saccharomyces`SNF6_YEAST^SNF6_YEAST^Q:1252-1338,H:304-332^72.414%ID^E:2.29e-08^RecName: Full=Transcription regulatory protein SNF6;^Eukaryota; Fungi; Dikarya; Ascomycota; Saccharomycotina; Saccharomycetes; Saccharomycetales; Saccharomycetaceae; Saccharomyces  .       .       .       .       .       .       .       .       KEGG:sce:YHL025W`KO:K11773      GO:0005829^cellular_component^cytosol`GO:0005634^cellular_component^nucleus`GO:0016514^cellular_component^SWI/SNF complex`GO:0006338^biological_process^chromatin remodeling`GO:0006289^biological_process^nucleotide-excision repair`GO:0045944^biological_process^positive regulation of transcription from RNA polymerase II promoter`GO:0005987^biological_process^sucrose catabolic process`GO:0006351^biological_process^transcription, DNA-templated     .       .       .
+    TRINITY_DN159_c0_g1     TRINITY_DN159_c0_g1_i1  YL419_YEAST^YL419_YEAST^Q:488-3,H:39-202^68.902%ID^E:5.15e-75^RecName: Full=Putative ATP-dependent RNA helicase YLR419W;^Eukaryota; Fungi; Dikarya; Ascomycota; Saccharomycotina; Saccharomycetes; Saccharomycetales; Saccharomycetaceae; Saccharomyces .       .       .       .       .       .       .       .       KEGG:sce:YLR419W        GO:0005737^cellular_component^cytoplasm`GO:0005524^molecular_function^ATP binding`GO:0004004^molecular_function^ATP-dependent RNA helicase activity`GO:0003676^molecular_function^nucleic acid binding`GO:0006396^biological_process^RNA processing     .       .      .
+    TRINITY_DN159_c0_g2     TRINITY_DN159_c0_g2_i1  YL419_YEAST^YL419_YEAST^Q:76-2,H:39-63^72%ID^E:1.98e-06^RecName: Full=Putative ATP-dependent RNA helicase YLR419W;^Eukaryota; Fungi; Dikarya; Ascomycota; Saccharomycotina; Saccharomycetes; Saccharomycetales; Saccharomycetaceae; Saccharomyces       .       .       .       .        .       .       .       .       KEGG:sce:YLR419W        GO:0005737^cellular_component^cytoplasm`GO:0005524^molecular_function^ATP binding`GO:0004004^molecular_function^ATP-dependent RNA helicase activity`GO:0003676^molecular_function^nucleic acid binding`GO:0006396^biological_process^RNA processing     .       .     .
+    TRINITY_DN153_c0_g1     TRINITY_DN153_c0_g1_i1  SDA1_YEAST^SDA1_YEAST^Q:2334-100,H:1-767^76.295%ID^E:0^RecName: Full=Protein SDA1;^Eukaryota; Fungi; Dikarya; Ascomycota; Saccharomycotina; Saccharomycetes; Saccharomycetales; Saccharomycetaceae; Saccharomyces       .       .       .       .       .       .       .       .    KEGG:sce:YGR245C`KO:K14856      GO:0005730^cellular_component^nucleolus`GO:0005634^cellular_component^nucleus`GO:0030036^biological_process^actin cytoskeleton organization`GO:0007049^biological_process^cell cycle`GO:0015031^biological_process^protein transport`GO:0042273^biological_process^ribosomal large subunit biogenesis`GO:0000055^biological_process^ribosomal large subunit export from nucleus`GO:0007089^biological_process^traversing start control point of mitotic cell cycle      .       .       .
+    TRINITY_DN130_c0_g1     TRINITY_DN130_c0_g1_i1  HS150_YEAS6^HS150_YEAS6^Q:213-1,H:26-108^63.855%ID^E:3.71e-23^RecName: Full=Cell wall mannoprotein HSP150;^Eukaryota; Fungi; Dikarya; Ascomycota; Saccharomycotina; Saccharomycetes; Saccharomycetales; Saccharomycetaceae; Saccharomyces       .       .       .       .       .     .       .       .       .       GO:0005618^cellular_component^cell wall`GO:0005576^cellular_component^extracellular region`GO:0005199^molecular_function^structural constituent of cell wall`GO:0071555^biological_process^cell wall organization       .       .       .
+
 
 The above file can be very large.  It's often useful to load it into a spreadsheet software tools such as MS-Excel.  If you have a transcript identifier of interest, you can always just 'grep' to pull out the annotation for that transcript from this report.  We'll use TrinotateWeb to interactively explore these data in a web browser below.
 
@@ -455,8 +485,8 @@ The above file can be very large.  It's often useful to load it into a spreadshe
 
 Let's use the annotation attributes for the transcripts here as 'names' for the transcripts in the Trinotate database.  This will be useful later when using the TrinotateWeb framework.
 
-    %  $TRINOTATE_HOME/util/annotation_importer/import_transcript_names.pl \
-          ../Trinotate.sqlite Trinotate.xls
+    %  /usr/local/src/Trinotate/util/annotation_importer/import_transcript_names.pl \
+          Trinotate.sqlite Trinotate.xls
 
 Nothing exciting to see in running the above command, but know that it's helpful for later on.
 
@@ -467,14 +497,12 @@ Earlier, we generated large sets of tab-delimited files containg lots of data - 
 
 ### Populate the expression data into the Trinotate database
 
-Let's change our working directory back to the Trinotate/ workspace:
+We should still be in our 'workspace/Trinotate' directory for the following.
 
-    % cd ../Trinotate
+Load in the transcript expression data stored in the matrices we built earlier:
 
-Now, load in the transcript expression data stored in the matrices we built earlier:
-
-    %  $TRINOTATE_HOME/util/transcript_expression/import_expression_and_DE_results.pl \
-            --sqlite ../Trinotate.sqlite \
+    %  /usr/local/src/Trinotate/util/transcript_expression/import_expression_and_DE_results.pl \
+            --sqlite Trinotate.sqlite \
             --transcript_mode \
             --samples_file ../samples.txt \
             --count_matrix ../Trinity_trans.counts.matrix \
@@ -482,37 +510,11 @@ Now, load in the transcript expression data stored in the matrices we built earl
 
 Import the DE results from our edgeR_trans/ directory:
 
-    %  $TRINOTATE_HOME/util/transcript_expression/import_expression_and_DE_results.pl \
-           --sqlite ../Trinotate.sqlite \
+    %  /usr/local/src/Trinotate/util/transcript_expression/import_expression_and_DE_results.pl \
+           --sqlite Trinotate.sqlite \
            --transcript_mode \
            --samples_file ../samples.txt \
            --DE_dir ../edgeR_trans
-
-and Import the clusters of transcripts we extracted earlier based on having similar expression profiles across samples:
-
-    %  $TRINOTATE_HOME/util/transcript_expression/import_transcript_clusters.pl \
-           --sqlite ../Trinotate.sqlite \
-           --group_name DE_all_vs_all \
-           --analysis_name diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60 \
-            ../edgeR/diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60/*matrix
-
-And now we'll do the same for our gene-level expression and DE results:
-
-    %  $TRINOTATE_HOME/util/transcript_expression/import_expression_and_DE_results.pl \
-            --sqlite ../Trinotate.sqlite \
-            --component_mode \
-            --samples_file ../samples.txt \
-            --count_matrix ../Trinity_genes.counts.matrix \
-            --fpkm_matrix ../Trinity_genes.TMM.EXPR.matrix
-
-
-    %  $TRINOTATE_HOME/util/transcript_expression/import_expression_and_DE_results.pl \
-           --sqlite ../Trinotate.sqlite \
-           --component_mode \
-           --samples_file ../samples.txt \
-           --DE_dir ../edgeR_gene
-
->Note, in the above gene-loading commands, the term 'component' is used. 'Component' is just another word for 'gene' in the realm of Trinty.
 
 
 At this point, the Trinotate database should be fully populated and ready to be used by TrinotateWeb.
@@ -521,16 +523,17 @@ At this point, the Trinotate database should be fully populated and ready to be 
 
 TrinotateWeb is web-based software and runs locally on the same hardware we've been running all our computes (as opposed to your typical websites that you visit regularly, such as facebook).  Launch the mini webserver that drives the TrinotateWeb software like so:
 
-    % $TRINOTATE_HOME/run_TrinotateWebserver.pl 3000
+    % /usr/local/src/Trinotate/run_TrinotateWebserver.pl your_assigned_port_number
 
+>Note, you'll be given an assigned port number and IP address for use with TrinotateWeb.
 
-Now, visit the following URL in Google Chrome: <http://localhost:3000/cgi-bin/index.cgi>
+Now, visit the following URL in Google Chrome: <http://your_assigned_IP_address:your_assigned_port_number/cgi-bin/index.cgi>
 
 You should see a web form like so:
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/KrumlovTrinityWorkshopJan2016/images/TrinotateWeb_entrypoint.png" width=450 />
 
-In the text box, put the path to your Trinotate.sqlite database, as shown above ("/home/genomics/workshop_data/transcriptomics/KrumlovTrinityWorkshopJan2016/Trinotate.sqlite").  Click 'Submit'.
+In the text box, put the path to your Trinotate.sqlite database, as shown above ("/home/(your_username)/workspace/Trinotate/Trinotate.sqlite").  Click 'Submit'.
 
 You should now have TrinotateWeb running and serving the content in your Trinotate database:
 
@@ -544,4 +547,3 @@ eg. Under 'Annotation Keyword Search', search for 'transporter'
 eg. Under 'Differential Expression', examine your earlier-defined transcript clusters.  Also, launch MA or Volcano plots to explore the DE data.
 
 We will explore TrinotateWeb functionality together as a group.
-
