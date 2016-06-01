@@ -517,35 +517,17 @@ Import the DE results from our edgeR_trans/ directory:
            --DE_dir ../edgeR_trans
 
 
-And now we'll do the same for our gene-level expression and DE results:
-
-    %  /usr/local/src/Trinotate/util/transcript_expression/import_expression_and_DE_results.pl \
-            --sqlite ../Trinotate.sqlite \
-            --component_mode \
-            --samples_file ../samples.txt \
-            --count_matrix ../Trinity_genes.counts.matrix \
-            --fpkm_matrix ../Trinity_genes.TMM.EXPR.matrix
-
-
-    %  /usr/local/src/Trinotate/util/transcript_expression/import_expression_and_DE_results.pl \
-           --sqlite Trinotate.sqlite \
-           --component_mode \
-           --samples_file ../samples.txt \
-           --DE_dir ../edgeR_gene
-
->Note, in the above gene-loading commands, the term 'component' is used. 'Component' is just another word for 'gene' in the realm of Trinty.
-
-
 At this point, the Trinotate database should be fully populated and ready to be used by TrinotateWeb.
 
 ### Launch and Surf TrinotateWeb
 
 TrinotateWeb is web-based software and runs locally on the same hardware we've been running all our computes (as opposed to your typical websites that you visit regularly, such as facebook).  Launch the mini webserver that drives the TrinotateWeb software like so:
 
-    % /usr/local/src/Trinotate/run_TrinotateWebserver.pl 3000
+    % /usr/local/src/Trinotate/run_TrinotateWebserver.pl your_assigned_port_number
 
+>Note, you'll be given an assigned port number and IP address for use with TrinotateWeb.
 
-Now, visit the following URL in Google Chrome: <http://localhost:3000/cgi-bin/index.cgi>
+Now, visit the following URL in Google Chrome: <http://your_assigned_IP_address:your_assigned_port_number/cgi-bin/index.cgi>
 
 You should see a web form like so:
 
