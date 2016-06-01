@@ -81,7 +81,9 @@ View each of these reports using 'xpdf'.  For example:
 
 You should be viewing a multi-page pdf report file, where the views are in the following order:
 
-<image sum_replicate_frag_counts.png>   counts of reads mapping to transcripts.
+    Counts of reads mapping to transcripts.
+
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshopJan2016/images/sum_replicate_frag_counts.png" width=450 />  
 
 <replicate_pairwise_scatter_plots.png>
 
@@ -496,7 +498,6 @@ eg. Under 'Annotation Keyword Search', search for 'transporter'
 eg. Under 'Differential Expression', examine your earlier-defined transcript clusters.  Also, launch MA or Volcano plots to explore the DE data.
 
 We will explore TrinotateWeb functionality together as a group.
-
 
 
 
