@@ -14,7 +14,6 @@
 # environmental variables
 
     export VARNAME=value
-
     env | grep VARNAME
 
 # removing files and directories recursively
@@ -49,4 +48,8 @@
 # using 'tee' to see and write 
 
     echo hello world | tee hello.txt
+
+# using 'cat -te' to view ws chars
+
+   cat -te filename
 
