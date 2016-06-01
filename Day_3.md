@@ -85,13 +85,11 @@ You should be viewing a multi-page pdf report file, where the views are in the f
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/sum_replicate_frag_counts.png" width=450 />  
 
-<replicate_pairwise_scatter_plots.png>
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/replicate_pairwise_scatter_plots.png" width=450 />
 
-<replicate_pairwise_MA_plots.png>
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/replicate_pairwise_MA_plots.png" width=450 />
 
-<replicate_correlation_heatmap.png>
-
-
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/replicate_correlation_heatmap.png" width=450 />
 
 
 To detect differentially expressed transcripts, run the Bioconductor package edgeR using our counts matrix:
@@ -498,6 +496,5 @@ eg. Under 'Annotation Keyword Search', search for 'transporter'
 eg. Under 'Differential Expression', examine your earlier-defined transcript clusters.  Also, launch MA or Volcano plots to explore the DE data.
 
 We will explore TrinotateWeb functionality together as a group.
-
 
 
