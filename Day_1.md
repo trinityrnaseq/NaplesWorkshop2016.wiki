@@ -1,11 +1,11 @@
 
 # symbolic links
 
-   ln -s source target_name
+    ln -s source target_name
 
 # pipes
 
-   cat filename | wc -l
+    cat filename | wc -l
 
 # making directories
 
