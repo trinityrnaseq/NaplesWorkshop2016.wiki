@@ -53,3 +53,9 @@
 
    cat -te filename
 
+# using other helpful linux utilities
+
+    grep
+    find
+
+ 
