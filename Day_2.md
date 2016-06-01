@@ -109,7 +109,9 @@ This generates an html file containing views into the quality of the reads.  You
 
     $ firefox wt37_rep1_1_fastqc.html
 
-You should see a report like so:  <fastqc_report.png>
+You should see a report like so:  
+
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/fastqc_report.png" width=450 />
 
 
 ## Quality trimming
@@ -140,7 +142,8 @@ Normally, after quality trimming, you would confirm the improved read quality st
     % /usr/local/bin/fastqc wt37_1.P.qtrim
 
 
-(view image)
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/fastqc_report_postTrimming.png" width=450 />
+
 
 Note, in the context of running Trinity, it is not necessary that you manually run quality trimming on all of your reads.  Instead, there are options available in Trinity to include automated trimmomatic trimming as shown above (Trinity parameter --trimmomatic).
 
@@ -781,5 +784,4 @@ Every assembled transcript is only as valid as the reads that support it.  If yo
 
 
 Take some time to familiarize yourself with IGV. Look at a few transcripts and consider the read support. View the reads as pairs to examine the paired-read linkages. 
-
 
