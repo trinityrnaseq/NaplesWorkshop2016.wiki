@@ -81,23 +81,38 @@ View each of these reports using 'xpdf'.  For example:
 
 You should be viewing a multi-page pdf report file, where the views are in the following order:
 
-    Counts of reads mapping to transcripts (page 1):
+    Counts of reads mapping to transcripts (page 1/4):
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/sum_replicate_frag_counts.png" width=450 />  
 
-    Pairwise scatter plot of log2(read counts) per transcript (page 2):
+    Pairwise scatter plot of log2(read counts) per transcript (page 2/4):
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/replicate_pairwise_scatter_plots.png" width=450 />
 
-    Pairwise MA plots (M = log2(avg. read counts), A = log2(difference in read counts)) (page 3):
+    Pairwise MA plots (M = log2(avg. read counts), A = log2(difference in read counts)) (page 3/4):
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/replicate_pairwise_MA_plots.png" width=450 />
 
-    Pearson correlation between log2(replicate counts)
+    Pearson correlation between log2(replicate counts) (page 4/4):
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/replicate_correlation_heatmap.png" width=450 />
 
+### Compare your replicates across all samples
 
+One common way to compare the sample replicates in the context of all samples is to generate a replicate correlation plot containing all replicates across all samples:
+
+    % $TRINITY_HOME/Analysis/DifferentialExpression/PtR \
+          -m Trinity_trans.counts.matrix -s samples.txt \
+          --log2 --sample_cor_matrix
+
+This should generate a heatmap. (use 'ls -ltr' to find the name of the file, which should be 'Trinity_trans.counts.matrix.log2.sample_cor_matrix.pdf').  View it using xpdf:
+
+    % xpdf Trinity_trans.counts.matrix.log2.sample_cor_matrix.pdf
+
+
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/sample_cor_heatmap.png" width=450 />
+
+## Differential expression analysis
 To detect differentially expressed transcripts, run the Bioconductor package edgeR using our counts matrix:
 
     %  $TRINITY_HOME/Analysis/DifferentialExpression/run_DE_analysis.pl \
