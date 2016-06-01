@@ -80,6 +80,15 @@ You can verify that the shortcuts were made by listing the files in long-mode:
 For most of the workshop, we will be using these fastq files.
 
 
+## Environment Setup
+
+For convenience, we'll define the TRINITY_HOME environmental variable
+
+    export TRINITY_HOME=/usr/local/src/trinityrnaseq-2.2.0
+
+To make this setting 'permanent', edit your ~/.bashrc file and include a line at the bottom of the file that contains this command.  Now, once you open up a new terminal window, it'll automatically have this setting. You can verify it like so:
+
+    env | grep TRINITY_HOME
 
 ## Read Quality Assessment
 
@@ -110,7 +119,7 @@ In the event that quality trimming is required, we recommend using the Trimmomat
 
 Just to get some experience in running Trimmomatic, try executing it on our sample data as follows:
 
-      % java -jar /usr/local/src/trinityrnaseq-2.2.0/trinity-plugins/Trimmomatic/trimmomatic.jar \
+      % java -jar $TRINITY_HOME/trinity-plugins/Trimmomatic/trimmomatic.jar \
           PE -phred33 wt37_rep1_1.fastq wt37_rep1_2.fastq  \
           wt37_1.P.qtrim wt37_1.U.qtrim \
           wt37_2.P.qtrim  wt37_2.U.qtrim \
@@ -150,7 +159,7 @@ Resources to examine:
 
 Large rna-seq data sets will have a large excess of reads corresponding to moderately and highly expressed transcripts, and these are far more than what are needed for their assembly.  By removing the excess reads, we can lower memory consumption and speed up the assembly process. In silico normalization is an effective way of identifying and removing those excess reads. (link to diginorm).  We have a process integrated into Trinity to perform in silico normalization.  Try running it like so, just for example purposes.  
 
-    % /usr/local/src/trinityrnaseq-2.2.0/util/insilico_read_normalization.pl \
+    % $TRINITY_HOME/util/insilico_read_normalization.pl \
        --seqType fq --JM 5G --max_cov 50 --left wt37_1.P.qtrim --right wt37_2.P.qtrim \
        --pairs_together --output insil_norm_ex
 
@@ -182,14 +191,12 @@ First, take the top 100k reads from each of the paired-ends of one of the sample
 
 Now run Trinity to assemble those reads:
 
-    % /usr/local/src/trinityrnaseq-2.2.0/Trinity --left left.100k.fastq --right right.100k.fastq \
+    % $TRINITY_HOME/Trinity --left left.100k.fastq --right right.100k.fastq \
        --CPU 2 --max_memory 2G --seqType fq --output test_trinity_outdir
 
 Running Trinity on this data set may take 10 to 15 minutes.  You'll see it progress through the various stages, starting with Jellyfish to generate the k-mer catalog, then followed by Inchworm to assemble 'draft' contigs, Chrysalis to cluster the contigs and build de Bruijn graphs, and finally Butterfly for tracing paths through the graphs and reconstructing the final isoform sequences. 
 
 Running a typical Trinity job requires ~1 hour and ~1G RAM per ~1 million PE reads. You'd normally run it on a high-memory machine and let it churn for hours or days.
-
-   ******   left off here ******
 
 The assembled transcripts will be found at 'trinity_out_dir/Trinity.fasta'.
 
