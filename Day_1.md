@@ -69,7 +69,7 @@
     ls -l   # long listing
     ls -ltr  # by time, newest at bottom
 
-# viewing files
+# viewing text files
 
      more
      less
