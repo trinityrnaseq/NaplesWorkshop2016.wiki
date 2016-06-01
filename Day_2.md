@@ -398,11 +398,13 @@ The count of full-length transcripts is going to be dependent on how good the as
 We'll explore some additional metrics that are useful in assessing the assembly quality below, but they require that we estimate expression values for our transcripts, so we'll tackle that first.
 
 
-## Transcript expression quantitation using RSEM
+## Transcript expression quantitation
 
 To estimate the expression levels of the Trinity-reconstructed transcripts, we use the strategy supported by the RSEM software involving read alignment followed by expectation maximization to assign reads according to maximum likelihood estimates. In essence, we first align the original rna-seq reads back against the Trinity transcripts, then run RSEM to estimate the number of rna-seq fragments that map to each contig.  Because the abundance of individual transcripts may significantly differ between samples, the reads from each sample (and each biological replicate) must be examined separately, obtaining sample-specific abundance values.
 
-We include a script to faciliate running of RSEM on Trinity transcript assemblies.  The script we execute below will run the Bowtie aligner to align reads to the Trinity transcripts, and RSEM will then evaluate those alignments to estimate expression values.  Again, we need to run this separately for each sample and biological replicate (ie. each pair of fastq files).
+### Abundance estimation using RSEM
+
+We include a script to facilitate running of RSEM on Trinity transcript assemblies.  The script we execute below will run the Bowtie aligner to align reads to the Trinity transcripts, and RSEM will then evaluate those alignments to estimate expression values.  Again, we need to run this separately for each sample and biological replicate (ie. each pair of fastq files).
 
 Let's start with one of the wt37 fastq pairs like so:
 
@@ -459,7 +461,7 @@ Note, a similar RSEM outputted gene expression file exists for the 'gene' level 
     TRINITY_DN1005_c0_g1  TRINITY_DN1005_c0_g1_i1  3076.00  2947.38           425.00          86.82   79.16
 
 
-## Transcript expression quantitation using Kallisto
+### Transcript expression quantitation using Kallisto
 
 Kallisto is a newly developed tool for doing rna-seq based quantitation of transcript expression. It is both very accurate and very fast.  Try running kallisto on this same set of reads for the sake of comparison.
 
@@ -508,7 +510,7 @@ and similarly, we have a file containing the 'gene' level expression estimates:
     TRINITY_DN4680_c0_g1  1420.00  1290.42     167.00      71.75
     TRINITY_DN2900_c0_g1  283.00   155.12      1.00        3.57
 
-### Run kallisto on each of the remaining pairs of samples.
+#### Run kallisto on each of the remaining pairs of samples.
 
 Running this on all the samples can be montonous, and with many more samples, advanced users would generally write a short script to fully automate this process.  We won't be scripting here, but instead just directly execute abundance estimation just as we did above but on the other five pairs of fastq files.  We'll examine the outputs of each in turn, as a sanity check and also just for fun.
 
@@ -611,17 +613,24 @@ Abundance estimates for ph8_rep3:
              --output_dir ph8_rep3_kallisto
 
 
-Now, given the expression estimates for each of the transcripts in each of the samples, we're going to pull together all values into matrices containing transcript IDs in the rows, and sample names in the columns.  We'll make two matrices, one containing the estimated counts, and another containing the TPM expression values that are cross-sample normalized using the TMM method.  This is all done for you by the following script in Trinity, indicating the method we used for expression estimation and providing the list of individual sample abundance estimate files:
+For each of these abundance estimation runs, you should find the corresponding output directories and abundance estimation tables within them.
 
-    % $TRINITY_HOME/util/abundance_estimates_to_matrix.pl --est_method RSEM \
-          --out_prefix Trinity_trans \
-          GSNO_SRR1582648.RSEM/GSNO_SRR1582648.isoforms.results \
-          GSNO_SRR1582646.RSEM/GSNO_SRR1582646.isoforms.results \
-          GSNO_SRR1582647.RSEM/GSNO_SRR1582647.isoforms.results \
-          wt_SRR1582649.RSEM/wt_SRR1582649.isoforms.results \
-          wt_SRR1582651.RSEM/wt_SRR1582651.isoforms.results \
-          wt_SRR1582650.RSEM/wt_SRR1582650.isoforms.results
+## Construct an expression matrix
 
+Now, given the expression estimates for each of the transcripts in each of the samples, we're going to pull together expression values into matrices containing transcript IDs in the rows, and sample replicate names in the columns.  We'll make two matrices, one containing the estimated counts, and another containing the TPM expression values that are cross-sample normalized using the TMM method.  This is all done for you by the following script in Trinity, indicating the method we used for expression estimation and providing the list of individual sample abundance estimate files:
+
+    % $TRINITY_HOME/util/abundance_estimates_to_matrix.pl \
+        --est_method kallisto  --out_prefix Trinity_trans \
+        --name_sample_by_basedir \
+        wt37_rep1_kallisto/abundance.tsv \
+        wt37_rep2_kallisto/abundance.tsv \
+        wt37_rep3_kallisto/abundance.tsv \
+        GSNO_rep1_kallisto/abundance.tsv \
+        GSNO_rep2_kallisto/abundance.tsv \
+        GSNO_rep3_kallisto/abundance.tsv \
+        ph8_rep1_kallisto/abundance.tsv \
+        ph8_rep2_kallisto/abundance.tsv \
+        ph8_rep3_kallisto/abundance.tsv
 
 
 You should find a matrix file called 'Trinity_trans.counts.matrix', which contains the counts of RNA-Seq fragments mapped to each transcript. Examine the first few lines of the counts matrix:
@@ -630,26 +639,26 @@ You should find a matrix file called 'Trinity_trans.counts.matrix', which contai
 
 .
 
-                  GSNO_SRR1582646         GSNO_SRR1582648  GSNO_SRR1582647  wt_SRR1582649  wt_SRR1582650  wt_SRR1582651
-    TRINITY_DN562_c0_g1_i1  0.00             0.00             0.00           1.00           1.00           2.00
-    TRINITY_DN355_c0_g1_i1  0.00             0.00             1.00           2.00           0.00           1.00
-    TRINITY_DN512_c0_g1_i1  0.00             1.00             1.00           0.00           0.00           0.00
-    TRINITY_DN229_c0_g1_i1  1.00             0.00             0.00           2.00           4.00           2.00
-    TRINITY_DN252_c0_g1_i1  1.00             1.00             1.00           2.00           3.00           3.00
-    TRINITY_DN585_c0_g1_i1  0.00             0.00             0.00           2.00           2.00           2.00
-    TRINITY_DN417_c0_g1_i1  0.00             0.00             0.00           0.00           2.00           0.00
-    TRINITY_DN453_c0_g1_i1  0.00             0.00             0.00           1.00           2.00           2.00
-    TRINITY_DN620_c0_g1_i1  3.00             4.00             4.00           3.00           1.00           0.00
-    TRINITY_DN99_c0_g1_i1   1.00             1.00             0.00           1.00           0.00           2.00
-    TRINITY_DN300_c0_g1_i1  0.00             1.00             1.00           0.00           1.00           0.00
-    TRINITY_DN283_c0_g1_i1  0.00             0.00             0.00           3.00           1.00           1.00
-    TRINITY_DN80_c0_g1_i1   4.00             4.00             11.00          10.00          8.00           6.00
-    TRINITY_DN460_c0_g1_i1  1.00             0.00             1.00           7.00           1.00           4.00
-    TRINITY_DN604_c0_g1_i1  1.00             0.00             1.00           0.00           0.00           0.00
-    TRINITY_DN472_c0_g1_i1  2.00             4.00             2.00           5.00           3.00           2.00
-    TRINITY_DN621_c0_g1_i1  3.00             2.00             4.00           3.00           2.00           6.00
-    TRINITY_DN553_c0_g1_i1  1.00             2.00             1.00           1.00           0.00           2.00
-    TRINITY_DN615_c0_g1_i1  0.00             1.00             1.00           0.00           0.00           2.00
+                           wt37_rep1_kallisto       wt37_rep2_kallisto  wt37_rep3_kallisto  GSNO_rep1_kallisto  GSNO_rep2_kallisto  GSNO_rep3_kallisto  ph8_rep1_kallisto  ph8_rep2_kallisto  ph8_rep3_kallisto
+    TRINITY_DN323_c0_g1_i1   846                 782                 792                 1403                1397                1062               1296               1291               1382
+    TRINITY_DN2438_c0_g1_i1  418                 364                 353                 13                  10                  11                 72                 74                 58
+    TRINITY_DN4819_c0_g1_i1  136                 128                 165                 58                  64                  52                 84                 94                 66
+    TRINITY_DN1223_c0_g1_i1  7                   4                   6                   6                   9                   2                  1                  1                  3 
+    TRINITY_DN1807_c0_g1_i1  632                 677                 579                 164                 156                 135                117                69                 82
+    TRINITY_DN3825_c0_g1_i1  270                 242                 291                 105                 123                 81                 178                178                163
+    TRINITY_DN669_c0_g4_i1   0.00139273          0                   0                   0.0122585           0                   22                 0.00611495         0.000680272        0.009266
+    TRINITY_DN3817_c0_g1_i1  104                 130                 157                 344                 361                 250                1051               1065               1126
+    TRINITY_DN4696_c0_g1_i1  13                  5                   4                   27                  31                  27                 41                 25                 26
+    TRINITY_DN5720_c0_g1_i1  395                 428                 464                 699                 737                 607                347                382                382
+    TRINITY_DN246_c0_g2_i1   22.0612             0                   0                   0                   9.98855             0                  0                  0                  0
+    TRINITY_DN2531_c0_g1_i1  0                   1                   0                   13                  17                  11                 2                  4                  3
+    TRINITY_DN7039_c0_g1_i1  6                   4                   7                   6                   4                   6                  6                  6                  3
+    TRINITY_DN1166_c0_g1_i1  30                  37                  23                  8                   9                   17                 13                 16                 12
+    TRINITY_DN5294_c0_g1_i1  96                  70                  125                 243                 244                 186                627                537                560
+    TRINITY_DN2674_c0_g1_i1  3                   1                   6                   4                   3                   3                  3                  0                  0
+    TRINITY_DN707_c0_g1_i1   191                 190                 193                 62                  74                  55                 193                181                154
+    TRINITY_DN4048_c0_g1_i1  1418                1173                1292                8430                8173                7243               3845               4091               4051
+    TRINITY_DN513_c0_g1_i1   90                  57                  87                  191                 209                 161                162                136                147
 
 You'll see that the above matrix has integer values representing the number of RNA-Seq paired-end fragments that are estimated to have been derived from that corresponding transcript in each of the samples.  Don't be surprised if you see some values that are not exact integers but rather fractional read counts. This happens if there are multiply-mapped reads (such as to common sequence regions of different isoforms), in which case the multiply-mapped reads are fractionally assigned to the corresponding transcripts according to their maximum likelihood.
 
