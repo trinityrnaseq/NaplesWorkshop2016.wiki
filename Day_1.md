@@ -45,3 +45,8 @@
     emacs filename -nw
 
     vim 
+
+# using 'tee' to see and write 
+
+    echo hello world | tee hello.txt
+
