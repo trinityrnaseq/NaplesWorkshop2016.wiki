@@ -6,7 +6,6 @@ The following details the steps involved in:
 *   Generating a Trinity de novo RNA-Seq assembly
 *   Evaluating the quality of the Trinity assembly
 *   Quantifying transcript expression levels
-*   Exploring relationships among replicates and samples
 
 
 ## Data Overview
@@ -414,7 +413,7 @@ Let's start with one of the wt37 fastq pairs like so:
              --transcripts Trinity.fasta  \
              --output_prefix wt37_rep1 \
              --est_method RSEM  --aln_method bowtie \
-             --trinity_mode  \
+             --trinity_mode --coordsort_bam \
              --output_dir wt37_rep1_rsem \
              --prep_reference
 
@@ -704,7 +703,7 @@ We use the TMM-normalized expression matrix when plotting expression values in h
 Although we outline above several of the reasons for why the contig N50 statistic is not a useful metric of assembly quality, below we describe the use of an alternative statistic - the ExN50 value, which we assert is more useful in assessing the quality of the transcriptome assembly. The ExN50 indicates the N50 contig statistic (as earlier) but restricted to the top most highly expressed transcripts.  Compute it like so:
 
     % $TRINITY_HOME/util/misc/contig_ExN50_statistic.pl Trinity_trans.TMM.EXPR.matrix \
-            trinity_out_dir/Trinity.fasta > ExN50.stats
+            Trinity.fasta > ExN50.stats
 
 
 
@@ -714,56 +713,40 @@ View the contents of the above output file:
 
 .
 
-    #E    min_expr   E-N50  num_transcripts
-    E1    28814.395  247    1
-    E3    28814.395  328    2
-    E4    18279.394  247    3
-    E5    18279.394  258    4
-    E6    17104.132  258    5
-    E7    16810.592  328    6
-    E8    13159.558  303    8
-    E9    12746.397  328    9
-    E10   12639.852  328    11
-    ....
-    E35   3377.805   443    74
-    E36   3377.805   434    78
-    E37   3377.805   428    82
-    E38   3377.805   424    86
-    E39   3377.805   424    90
-    E40   3377.805   423    94
-    E41   3270.612   424    98
-    E42   3270.612   424    103
-    E43   2592.034   424    107
-    E44   2592.034   423    112
-    E45   2592.034   428    117
-    ....
-    E69   1906.139   404    272
-    E70   1901.811   396    281
-    E71   1503.354   388    289
-    E72   1503.354   384    298
-    E73   1503.354   380    307
-    E74   1503.354   376    317
-    E75   1503.354   375    326
-    E76   1503.354   370    336
-    E77   1503.354   370    346
-    E78   1398.262   370    356
-    E79   1393.687   370    366
-    ....
-    E89   948.242    329    483
-    E90   948.242    328    497
-    E91   948.242    320    511
-    E92   948.242    315    525
-    E93   948.242    313    540
-    E94   948.242    313    555
-    E95   948.242    309    571
-    E96   883.830    308    588
-    E97   806.939    305    607
-    E98   806.939    302    627
-    E99   608.064    297    650
-    E100  0.021      285    689
+    #E    min_expr    E-N50  num_transcripts
+    E3    320852.974  290    1
+    E5    20156.591   290    2
+    E6    20156.591   290    3
+    E7    20156.591   415    4
+    E8    20156.591   427    5
+    E9    14609.172   610    6
+    E10   9892.739    801    7
+    ...
+    E79   151.033     1716   1030
+    E80   149.749     1757   1107
+    E81   139.449     1780   1189
+    E82   133.932     1801   1278
+    E83   118.854     1819   1375
+    E84   101.459     1848   1481
+    E85   93.910      1860   1596
+    E86   87.649      1897   1722
+    E87   80.252      1920   1860
+    E88   72.408      1939   2011
+    E89   65.075      1984   2178
+    E90   57.569      2008   2361
+    E91   51.728      2022   2565
+    E92   47.303      2043   2794
+    E93   41.027      2091   3053
+    E94   35.334      2132   3350
+    E95   30.830      2166   3695
+    E96   25.734      2220   4107
+    E97   20.764      2245   4613
+    E98   14.500      2234   5273
+    E99   12.416      2152   6181
+    E100  0.037       2066   7704
 
 
-The above table indicates the contig N50 value based on the entire transcriptome assembly (E100), which is a small value (285).  By restricting the N50 computation to the set of transcripts representing the top most 65% of expression data, we obtain an N50 value of 420.
+The N50 based on all expressed transcript contigs (E100) is 2066, but we find the peak N50 at E97 of 2245.  The peak ExN50 can vary considerably depending on the assembly, and it can often be an indicator of the quality of the assembly.
 
 
 Try plotting the ExN50 statistics:
@@ -773,23 +756,16 @@ Try plotting the ExN50 statistics:
     % xpdf ExN50.stats.plot.pdf
 
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/KrumlovTrinityWorkshopJan2016/images/ExN50_stats.png" width=450 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/ExN50_plot.png" width=450 />
 
 
-As you can see, the N50 value will tend to peak at a value higher than that computed using the entire data set.  With a high quality transcriptome assembly, the N50 value should peak at ~90% of the expression data, which we refer to as the E90N50 value. Reporting the E90N50 contig length and the E90 transcript count are more meaningful than reporting statistics based on the entire set of assembled transcripts.  Remember the caveat in assembling this tiny data set.  A plot based on a larger set of reads looks like so:
+As you can see, the N50 value will tend to peak at a value higher than that computed using the entire data set.  With a high quality transcriptome assembly, the N50 value tends to peak at ~90% or higher amount of the expression data for a high quality assembly. Reporting the ExN50 contig length and corresponding Ex transcript count are more meaningful than reporting statistics based on the entire set of assembled transcripts.
 
-Assembly using 900K PE reads:
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/KrumlovTrinityWorkshopJan2016/images/0.9M_PE_ExN50.png" width=200 />
+Other examples of ExN50 plots based on assemblies varying the number of input reads are available here:
 
-Assembly using 4.5M PE reads:
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/KrumlovTrinityWorkshopJan2016/images/4.5M_PE_ExN50.png" width=200 />
+<https://github.com/trinityrnaseq/trinityrnaseq/wiki/Transcriptome%20Contig%20Nx%20and%20ExN50%20stats>
 
-Assembly using 18M PE reads:
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/KrumlovTrinityWorkshopJan2016/images/18M_PE_ExN50.png" width=200 />
-
-
-You can see that as you sequence deeper, you'll end up with an assembly that has an ExN50 peak that approaches the use of ~90% of the expression data.
-
+You can see that as you sequence deeper, you'll end up with an assembly that has an ExN50 peak that approaches the use of ~90% or more of the expression data.
 
 
 ### Using IGV to examine read support for assembled transcripts
@@ -808,4 +784,3 @@ Take some time to familiarize yourself with IGV. Look at a few transcripts and c
 
 
 
-(add content on replicate analysis and sample relationships)
