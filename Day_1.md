@@ -31,3 +31,14 @@
 # column -t 
 
   cat tab_delimited.txt | column -t 
+
+# using '\' escape for formatting commands
+
+    ls \
+    -ltr
+
+# using backticks
+
+   echo `pwd`/filename
+
+
