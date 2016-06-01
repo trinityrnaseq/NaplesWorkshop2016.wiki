@@ -22,3 +22,8 @@
     rm -rf  dirname
 
 > be **very careful** in doing this.  It's unforgiving.
+
+# autocomplete
+
+    type part of a filename, hit tab, and should auto-expand
+
