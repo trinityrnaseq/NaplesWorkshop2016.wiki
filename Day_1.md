@@ -41,4 +41,7 @@
 
     echo `pwd`/filename
 
+# using an editor
+    emacs filename -nw
 
+    vim 
