@@ -16,6 +16,14 @@ This creates a directory containing the individual transcript clusters, includin
 ## loading into Trinotate,   exploration using Trinotate
 
 
+and Import the clusters of transcripts we extracted earlier based on having similar expression profiles across samples:
+
+    %  /usr/local/src/Trinotate/util/transcript_expression/import_transcript_clusters.pl \
+           --sqlite ../Trinotate.sqlite \
+           --group_name DE_all_vs_all \
+           --analysis_name diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60 \
+            ../edgeR/diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60/*matrix
+
 ## GOseq to Compute Functional Enrichment of Gene Ontology Categories
 
 Notice that the report above contains Gene Ontology identifiers mapped to transcripts. These are derived from SWISSPROT records of matching proteins as well as assigned according to Pfam domain content.  The Gene Ontology structured classifications will allow us to explore whether we have statistically significant functional enrichment based on gene sets - such as for those genes that were identified to be differentially expressed.
