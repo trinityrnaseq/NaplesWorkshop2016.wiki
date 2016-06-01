@@ -81,18 +81,20 @@ View each of these reports using 'xpdf'.  For example:
 
 You should be viewing a multi-page pdf report file, where the views are in the following order:
 
-Counts of reads mapping to transcripts (page 1):
+    Counts of reads mapping to transcripts (page 1):
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/sum_replicate_frag_counts.png" width=450 />  
 
-Pairwise scatter plot of log2(read counts) per transcript (page 2):
+    Pairwise scatter plot of log2(read counts) per transcript (page 2):
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/replicate_pairwise_scatter_plots.png" width=450 />
 
-Pairwise MA plots (M = log2(avg. read counts), A = log2(difference in read counts)) (page 3):
+    Pairwise MA plots (M = log2(avg. read counts), A = log2(difference in read counts)) (page 3):
+
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/replicate_pairwise_MA_plots.png" width=450 />
 
-Pearson correlation between log2(replicate counts)
+    Pearson correlation between log2(replicate counts)
+
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/replicate_correlation_heatmap.png" width=450 />
 
 
