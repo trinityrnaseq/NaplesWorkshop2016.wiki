@@ -271,7 +271,7 @@ Now, create a Trinotate/ directory and relocate to it. We'll use this as our Tri
 
 Make a shortcut to your Trinity.fasta file in this Trinotate directory, for sake of convenience:
 
-    %  ln -s ../Trinotate.fasta
+    %  ln -s ../Trinity.fasta
 
 ## Bioinformatics analyses to gather evidence for potential biological functions
 
