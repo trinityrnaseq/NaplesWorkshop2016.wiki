@@ -366,8 +366,8 @@ Generally, in a high quality assembly, you would expect to see at least ~70% and
 Another very useful metric in evaluating your assembly is to assess the number of fully reconstructed coding transcripts.  This can be done by performing a BLASTX search of your assembled transcript sequences to a high quality database of protein sequences, such as provided by [SWISSPROT](http://www.uniprot.org/).  Searching a large protein database using BLASTX can take a while - longer than we want during this workshop, so instead, we'll search the mini-version of SWISSPROT that comes installed in our data/ directory:
 
 
-    % blastx -query trinity_out_dir/Trinity.fasta \
-             -db data/mini_sprot.pep -out blastx.outfmt6 \
+    % blastx -query Trinity.fasta \
+             -db /usr/local/data/mini_dbs/sprot.mini.pep -out blastx.outfmt6 \
              -evalue 1e-20 -num_threads 2 -max_target_seqs 1 -outfmt 6
 
 
