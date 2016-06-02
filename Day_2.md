@@ -374,25 +374,25 @@ Another very useful metric in evaluating your assembly is to assess the number o
 The above blastx command will have generated an output file 'blastx.outfmt6', storing only the single best matching protein given the E-value threshold of 1e-20.  By running another script in the Trinity suite, we can compute the length representation of best matching SWISSPROT matches like so:
 
     % $TRINITY_HOME/util/analyze_blastPlus_topHit_coverage.pl \
-           blastx.outfmt6 trinity_out_dir/Trinity.fasta \
-           data/mini_sprot.pep | column -t
+                 blastx.outfmt6 Trinity.fasta \
+                 /usr/local/data/mini_dbs/sprot.mini.pep | column -t
 
 .
 
     #hit_pct_cov_bin  count_in_bin  >bin_below
-    100               77            77
-    90                18            95
-    80                12            107
-    70                17            124
-    60                16            140
-    50                24            164
-    40                34            198
-    30                43            241
-    20                64            305
-    10                24            329
+    100               2460          2460
+    90                369           2829
+    80                224           3053
+    70                203           3256
+    60                194           3450
+    50                149           3599
+    40                121           3720
+    30                95            3815
+    20                81            3896
+    10                16            3912
 
 
-The above table lists bins of percent length coverage of the best matching protein sequence along with counts of proteins found within that bin.  For example, 77 proteins are matched by more than 90% of their length up to 100% of their length.  There are 18 matched by more than 80% and up to 90% of their length.  The third column provides a running total, indicating that 95 transcripts match more than 80% of their length, and 107 transcripts match more than 70% of their length, etc.
+The above table lists bins of percent length coverage of the best matching protein sequence along with counts of proteins found within that bin.  For example, 2460 proteins are matched by more than 90% of their length up to 100% of their length.  There are 369 matched by more than 80% and up to 90% of their length.  The third column provides a running total, indicating that 2829 transcripts match more than 80% of their length, and 3053 transcripts match more than 70% of their length, etc.
 
 The count of full-length transcripts is going to be dependent on how good the assembly is in addition to the depth of sequencing, but should saturate at higher levels of sequencing.  Performing this full-length transcript analysis using assemblies at different read depths and plotting the number of full-length transcripts as a function of sequencing depth will give you an idea of whether or not you've sequenced deeply enough or you should consider doing more RNA-Seq to capture more transcripts and obtain a better (more complete) assembly.
 
