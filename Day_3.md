@@ -532,13 +532,13 @@ Now, visit the following URL in Google Chrome: <http://your_assigned_IP_address:
 
 You should see a web form like so:
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/KrumlovTrinityWorkshopJan2016/images/TrinotateWeb_entrypoint.png" width=450 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/trinotateWeb_entrypoint.png" width=450 />
 
 In the text box, put the path to your Trinotate.sqlite database, as shown above ("/home/(your_username)/workspace/Trinotate/Trinotate.sqlite").  Click 'Submit'.
 
 You should now have TrinotateWeb running and serving the content in your Trinotate database:
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/KrumlovTrinityWorkshopJan2016/images/TrinotateWeb_homepage.png" width=450 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/trinotateWeb_homepage.png" width=450 />
 
 Take some time to click the various tabs and explore what's available.
 
