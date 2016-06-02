@@ -1,5 +1,17 @@
 ## Extract transcript clusters by expression profile by cutting the dendrogram
 
+Let's revisit the edgeR_trans/ directory and further explore the patterns of differentially expressed transcripts.
+
+    % cd ~/workspace/edgeR_trans
+
+And take another look at the heatmap of clustered transcript expression profiles:
+
+    % xpdf diffExpr.P1e-3_C2.matrix.log2.centered.dat.genes_vs_samples_heatmap.pdf
+
+(**** include image file again ****)
+ 
+The transcript expression profile clustering on the left side of the heatmap defines several large clusters of transcripts that have similar expression patterns across the different samples.
+
 Extract clusters of transcripts with similar expression profiles by cutting the transcript cluster dendrogram at a given percent of its height (ex. 60%), like so:
 
     % $TRINITY_HOME/Analysis/DifferentialExpression/define_clusters_by_cutting_tree.pl \
@@ -10,8 +22,9 @@ This creates a directory containing the individual transcript clusters, includin
 
      % xpdf diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60/my_cluster_plots.pdf
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/KrumlovTrinityWorkshopJan2016/images/DE_clusters.png" width=450 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/expression_clusters.part1.png" width=450 />
 
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/expression_clusters.part2.png" width=225 />
 
 ## loading into Trinotate,   exploration using Trinotate
 
@@ -19,10 +32,14 @@ This creates a directory containing the individual transcript clusters, includin
 and Import the clusters of transcripts we extracted earlier based on having similar expression profiles across samples:
 
     %  /usr/local/src/Trinotate/util/transcript_expression/import_transcript_clusters.pl \
-           --sqlite ../Trinotate.sqlite \
-           --group_name DE_all_vs_all \
-           --analysis_name diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60 \
-            ../edgeR/diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60/*matrix
+          --sqlite ../Trinotate/Trinotate.sqlite \
+          --group_name DE_all_vs_all \
+          --analysis_name diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60 diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60/*matrix
+
+
+Now, if you restart your TrinotateWeb, you should find an entry for this set of clusters having been loaded and available for inspection.
+
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/trinotate_expression_cluster_interface.png" width=600 />
 
 ## GOseq to Compute Functional Enrichment of Gene Ontology Categories
 
