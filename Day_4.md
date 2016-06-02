@@ -87,33 +87,14 @@ Take a glance at the file we just generated:
     TRINITY_DN130_c0_g1_i1  254
 
 
-Now, run GOseq on our subset of transcripts that were identified as significantly DE given our earlier chosen thresholds.  We'll start with the subset of transcripts that were identified as significantly upregulated under the GSNO treatment:
-
-    %  $TRINITY_HOME/Analysis/DifferentialExpression/run_GOseq.pl \
-          --genes_single_factor Trinity_trans.counts.matrix.GSNO_vs_WT.edgeR.DE_results.P1e-3_C2.GSNO-UP.subset \
-          --GO_assignments ../Trinotate/Trinotate.xls.gene_ontology \
-          --lengths Trinity.seqLengths
-
-This will generate two output files, one containing GO categories enriched among that set of DE transcripts (*.GSNO-UP.subset.GOseq.enriched), and another containing GO categores that are depleted (*.GSNO-UP.subset.GOseq.depleted).
-
-Examine the contents of these files using 'less'.  
-
->Note, the small number of reads we are using for the assembly and DE analysis is going to hinder our sensitivity for detection of DE transcripts and this will funnel into a lack of sensitivity in picking up functional category enrichments.  We do identify functional category enrichments here, but the most informative findings would require assembling the original millions of RNA-Seq reads to find them.
-
-You can run the same GOseq functional enrichment analysis on those transcripts that were found significantly upregulated under the rich media growth conditions.
-
-    %  $TRINITY_HOME/Analysis/DifferentialExpression/run_GOseq.pl \
-          --genes_single_factor Trinity_trans.counts.matrix.GSNO_vs_WT.edgeR.DE_results.P1e-3_C2.WT-UP.subset \
-          --GO_assignments ../Trinotate/Trinotate.xls.gene_ontology \
-          --lengths Trinity.seqLengths
+Now, run GOseq on those transcripts that were defined as differentially expressed according to our earlier thresholds
 
 
 See which files were just generated as a result:
 
     % ls -ltr
 
-and view each to see if there's anything interesting.  Remember the caveat mentioned above about not being well powered in having used our small example set of reads.
-
+and view each to see if there's anything interesting. 
 
 
 ## Epilogue
