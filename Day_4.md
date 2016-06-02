@@ -8,7 +8,7 @@ And take another look at the heatmap of clustered transcript expression profiles
 
     % xpdf diffExpr.P1e-3_C2.matrix.log2.centered.dat.genes_vs_samples_heatmap.pdf
 
-(**** include image file again ****)
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/DE_edgeR_trans_heatmap_brightened.png" width=450 />
  
 The transcript expression profile clustering on the left side of the heatmap defines several large clusters of transcripts that have similar expression patterns across the different samples.
 
@@ -26,10 +26,9 @@ This creates a directory containing the individual transcript clusters, includin
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/expression_clusters.part2.png" width=225 />
 
-## loading into Trinotate,   exploration using Trinotate
+## Navigating expression clusters in TrinotateWeb
 
-
-and Import the clusters of transcripts we extracted earlier based on having similar expression profiles across samples:
+Import these clusters of transcripts into the Trinotate database like so:
 
     %  /usr/local/src/Trinotate/util/transcript_expression/import_transcript_clusters.pl \
           --sqlite ../Trinotate/Trinotate.sqlite \
@@ -37,7 +36,7 @@ and Import the clusters of transcripts we extracted earlier based on having simi
           --analysis_name diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60 diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60/*matrix
 
 
-Now, if you restart your TrinotateWeb, you should find an entry for this set of clusters having been loaded and available for inspection.
+Now, if you restart your TrinotateWeb (see instructions from yesterday), you should find an entry for this set of clusters having been loaded and available for inspection.
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/trinotate_expression_cluster_interface.png" width=600 />
 
