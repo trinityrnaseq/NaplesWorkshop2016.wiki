@@ -110,6 +110,7 @@ This should generate a heatmap. (use 'ls -ltr' to find the name of the file, whi
     % xpdf Trinity_trans.counts.matrix.log2.sample_cor_matrix.pdf
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/sample_cor_heatmap.png" width=450 />
+
 Ideally, you should see that your replicates are well correlated and cluster together according to sample type, being more similar to each other than to the different samples.  This will generally be the case when the signal in the data is strong.  
 
 Another powerful technique for comparing samples and replicates is to use Principal Components Analysis (PCA). Run PCA on your data like so:
