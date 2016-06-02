@@ -362,7 +362,7 @@ Earlier, we ran blastx against our mini SWISSPROT datbase to identify likely ful
              -max_target_seqs 1 -outfmt 6 -evalue 1e-5 \
               > swissprot.blastx.outfmt6
 
->Note, blastx might take ~10 minutes to complete for this assembly.
+>Note, blastx might take ~10 minutes to complete for this assembly.  Also, you would normally search the full swissprot dtaabase. Here we're searching a small relevant subset of Swissprot just to speed up the search in this workshop setting.
 
 Now, let's look for sequence homologies by just searching our predicted protein sequences rather than using the entire transcript as a target:
 
