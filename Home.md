@@ -1,5 +1,11 @@
 # Welcome to the NaplesWorkshop2016 wiki!
 
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/rnaseq_logo.jpg" width=600 />
+
+Visit the workshop website at: <http://rnaseqworkshop2016.evosexdevo.eu/>
+
+# Agenda
+
 ## Day 1 - Tuesday, 08 June 2016
 
 [UNIX review](Day_1).
