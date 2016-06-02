@@ -89,6 +89,12 @@ Take a glance at the file we just generated:
 
 Now, run GOseq on those transcripts that were defined as differentially expressed according to our earlier thresholds
 
+    %  $TRINITY_HOME/Analysis/DifferentialExpression/analyze_diff_expr.pl \
+          --matrix ../Trinity_trans.TMM.EXPR.matrix \
+          --samples ../samples.txt \
+          -P 1e-3 -C 2 \
+          --GO_annots Trinotate.xls.gene_ontology --gene_lengths Trinity.seqLengths
+
 
 See which files were just generated as a result:
 
