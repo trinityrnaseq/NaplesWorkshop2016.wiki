@@ -42,12 +42,14 @@ Now, if you restart your TrinotateWeb (see instructions from yesterday), you sho
 
 ## GOseq to Compute Functional Enrichment of Gene Ontology Categories
 
-Notice that the report above contains Gene Ontology identifiers mapped to transcripts. These are derived from SWISSPROT records of matching proteins as well as assigned according to Pfam domain content.  The Gene Ontology structured classifications will allow us to explore whether we have statistically significant functional enrichment based on gene sets - such as for those genes that were identified to be differentially expressed.
+The Trinotate report above contains Gene Ontology identifiers mapped to transcripts. These are derived from SWISSPROT records of matching proteins as well as assigned according to Pfam domain content.  The Gene Ontology structured classifications will allow us to explore whether we have statistically significant functional enrichment based on gene sets - such as for those genes that were identified to be differentially expressed.
+
+While still in the edgeR_trans/ directory (verify this by 'pwd'), do the following.
 
 Generate a listing of all GO identifiers assigned to each transcript like so:
 
-    % $TRINOTATE_HOME/util/extract_GO_assignments_from_Trinotate_xls.pl \
-           --Trinotate_xls Trinotate.xls -T -I > Trinotate.xls.gene_ontology
+    % /usr/local/src/Trinotate/util/extract_GO_assignments_from_Trinotate_xls.pl \
+       --Trinotate_xls ../Trinotate/Trinotate.xls -T -I > Trinotate.xls.gene_ontology
 
 >If you see warning messages 'cannot parse parent info', simply ignore them.
 
@@ -63,15 +65,12 @@ and take a look at the output file:
     ...
 
 
-Now that we have our list of transcript-to-GO assignment mappings, let's go back to the edgeR directory and explore functional enrichments of our DE transcripts:
-
-
-    % cd ../edgeR_trans
+Now that we have our list of transcript-to-GO assignment mappings, let's now explore functional enrichments of our DE transcripts.
 
 We'll use the GOseq software to test for GO enrichment.  One of the key merits of GOseq is that it takes into account biases in transcript feature lengths according to functional categories (some functional categories have many long or short proteins, which biases their representation as detected in DE data).  Generate a file containing the lengths of each of our assembled transcripts like so:
 
     % $TRINITY_HOME/util/misc/fasta_seq_length.pl \
-         ../trinity_out_dir/Trinity.fasta > Trinity.seqLengths
+         ../Trinity.fasta > Trinity.seqLengths
 
 
 Take a glance at the file we just generated:
