@@ -74,3 +74,8 @@
      more
      less
 
+# killing programs running in the foreground
+
+      cntrl-C
+
+
