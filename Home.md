@@ -9,6 +9,7 @@ Visit the workshop website at: <http://rnaseqworkshop2016.evosexdevo.eu/>
 ## Day 1 - Tuesday, 08 June 2016
 
 [UNIX review](Day_1).
+
 [BASH scripting tutorial](http://www.spinfo.it/bioinflesson2/)
 
 ## Day 2 - Wednesday, 08 June 2016
