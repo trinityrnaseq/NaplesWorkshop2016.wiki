@@ -8,6 +8,14 @@ The following details the steps involved in:
 *   Quantifying transcript expression levels
 
 
+Slides available at:
+
+* Part 1: Intro to Trinity 
+    <https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/docs/Day2_intro_to_Trinity.pptx>
+
+* Part 2: Intro to Abundance Estimation
+    <https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/docs/Day2_trans_abundance_estimation.pptx>
+
 ## Data Overview
 
 For this course we will be using the data from this paper : [“Defining the transcriptomic landscape of Candida glabrata by RNA-Seq”.  Linde et al. Nucleic Acids Res. 2015](http://www.ncbi.nlm.nih.gov/pubmed/?term=25586221)
