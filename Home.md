@@ -10,6 +10,8 @@ Visit the workshop website at: <http://rnaseqworkshop2016.evosexdevo.eu/>
 
 [UNIX review](Day_1).
 
+[BASH scripting tutorial](http://www.spinfo.it/bioinflesson2/)
+
 ## Day 2 - Wednesday, 08 June 2016
 
 [NGS read quality assessment, Transcriptome assembly, and reads mapping](Day_2).
