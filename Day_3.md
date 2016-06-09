@@ -253,6 +253,9 @@ Later (tomorrow) we'll explore how we can identify the transcripts that cluster 
 
 # Functional annotation of transcripts and identified coding regions using Trinotate and TransDecoder
 
+Slides available at:
+
+    <https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/docs/Day3_FunctionalAnnotation.pptx>
 
 Now we have a bunch of transcript sequences and have identified some subset of them that appear to be biologically interesting in that they're 
 differentially expressed between our two conditions - but we don't really know what they are or what biological functions they might represent.  We can explore their potential functions by functionally annotating them using our Trinotate software and analysis protocol.  To learn more about Trinotate, you can visit the [Trinotate website](http://trinotate.github.io/).
@@ -282,9 +285,6 @@ Make a shortcut to your Trinity.fasta file in this Trinotate directory, for sake
 
 Below, we're going to run a number of different tools to capture information about our transcript sequences.
 
-Slides available at:
-
-    <https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/docs/Day3_FunctionalAnnotation.pptx>
 
 ### Identification of likely protein-coding regions in transcripts
 
