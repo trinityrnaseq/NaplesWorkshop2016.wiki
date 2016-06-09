@@ -250,8 +250,6 @@ Then, copy over the following Trinity assembly to your workspace:
 We'll use this Trinity.fasta file for all further studies below.
 
 
-(***** possibly include bandage ******)
-
 
 ## Evaluating the assembly
 
@@ -406,6 +404,11 @@ The count of full-length transcripts is going to be dependent on how good the as
 
 
 We'll explore some additional metrics that are useful in assessing the assembly quality below, but they require that we estimate expression values for our transcripts, so we'll tackle that first.
+
+
+## Explore the transcriptome assembly using the Bandage assembly viewer
+
+A graphical tool is available for exploring Trinity transcripts and structures called [Bandage](https://rrwick.github.io/Bandage/).  Try downloading the software and exploring your 'Trinity.fasta' assembly.
 
 
 ## Transcript expression quantitation
@@ -784,12 +787,11 @@ You can see that as you sequence deeper, you'll end up with an assembly that has
 Every assembled transcript is only as valid as the reads that support it.  If you ever want to examine the read support for one of your favorite transcripts, you could do this using the IGV browser.  Earlier, when running RSEM to estimate transcript abundance, we generated a bam file containing the reads aligned to the assembled transcripts.  Launch IGV on these data like so:
 
     % igv.sh -g `pwd`/Trinity.fasta `pwd`/wt37_rep1_rsem/wt37_rep1.bowtie.csorted.bam
-        
 
->Note, you could also launch IGV via clicking the icon on the desktop and then manually loading in the various input files via the menu, but that does take some time.  Launching it from the command line is rather straightforward and fast.
+>Note, instead of running IGV from the server, try downloading IGV from its website <http://www.broadinstitute.org/igv/home>.  Download the 'Trinity.fasta and Trinity.fasta.fai' files and 'wt37_rep1_rsem/wt37_rep1.bowtie.csorted.bam and corresponding .bam.bai' file to your local computer using FileZilla, and then load the 'Trinity.fasta' file via 'Genomes -> Load Genome from File' menu, and then load in the bam file via 'File -> Load from File' menu.
+
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/IGV_view.png" width=600 />
 
 
 Take some time to familiarize yourself with IGV. Look at a few transcripts and consider the read support. View the reads as pairs to examine the paired-read linkages. 
-
