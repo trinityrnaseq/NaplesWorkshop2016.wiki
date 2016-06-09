@@ -305,7 +305,6 @@ You'll now find a number of output files containing 'transdecoder' in their name
     Trinity.fasta.transdecoder.bed
     Trinity.fasta.transdecoder.cds
     Trinity.fasta.transdecoder.gff3
-    Trinity.fasta.transdecoder.mRNA
     Trinity.fasta.transdecoder.pep    
     Trinity.fasta.transdecoder_dir/
 
