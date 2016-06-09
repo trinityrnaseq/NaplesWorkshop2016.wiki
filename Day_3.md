@@ -282,6 +282,9 @@ Make a shortcut to your Trinity.fasta file in this Trinotate directory, for sake
 
 Below, we're going to run a number of different tools to capture information about our transcript sequences.
 
+Slides available at:
+
+    <https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/docs/Day3_FunctionalAnnotation.pptx>
 
 ### Identification of likely protein-coding regions in transcripts
 
