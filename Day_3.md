@@ -127,6 +127,11 @@ PCA is one of the best ways to identify potentially confounding effects in your 
 
 ## Differential expression analysis
 
+Slides available at:
+
+    <https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/docs/Day3_DifferentialExpression.pptx>
+
+
 To detect differentially expressed transcripts, we run sophisticated statistical analysis methods integrated into the R Bioconductor suite, such as edgeR or DESeq2. These are both integrated into the Trinity analysis framework to simplify execution.
 
 Try running edgeR using our counts matrix:
