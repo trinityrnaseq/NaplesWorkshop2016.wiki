@@ -42,6 +42,8 @@ Now, if you restart your TrinotateWeb (see instructions from yesterday), you sho
 
 ## GOseq to Compute Functional Enrichment of Gene Ontology Categories
 
+The [go-seq](http://bioconductor.org/packages/release/bioc/html/goseq.html) utility in Bioconductor is very useful for performing gene ontology functional enrichment tests, accounting for length-bias in transcript representation in differentially expressed transcript detection (ie. having more power to detect longer transcripts as DE than shorter transcripts at the same expression level).
+
 The Trinotate report above contains Gene Ontology identifiers mapped to transcripts. These are derived from SWISSPROT records of matching proteins as well as assigned according to Pfam domain content.  The Gene Ontology structured classifications will allow us to explore whether we have statistically significant functional enrichment based on gene sets - such as for those genes that were identified to be differentially expressed.
 
 While still in the edgeR_trans/ directory (verify this by 'pwd'), do the following.
